@@ -117,6 +117,16 @@ class OrnivaProvider extends ChangeNotifier {
       }
     }
     _bookmarks = await _designService.loadBookmarks();
+    if (_sqliteActive && _sqliteDatabase != null) {
+      final sqlFavourites = await _sqliteDatabase!.getFavouriteIds();
+      if (sqlFavourites.isNotEmpty) {
+        _bookmarks = sqlFavourites.toSet();
+      } else if (_bookmarks.isNotEmpty) {
+        for (final id in _bookmarks) {
+          await _sqliteDatabase!.addFavourite(id);
+        }
+      }
+    }
     _completedModules = await _designService.loadCompletedModules();
     _quizScores = await _designService.loadQuizScores();
     _recentlyViewedIds = await _designService.loadRecentlyViewed();
@@ -189,13 +199,31 @@ class OrnivaProvider extends ChangeNotifier {
   }
 
   Future<void> toggleBookmark(String craftId) async {
-    if (_bookmarks.contains(craftId)) {
+    final removing = _bookmarks.contains(craftId);
+    if (removing) {
       _bookmarks.remove(craftId);
     } else {
       _bookmarks.add(craftId);
     }
     notifyListeners();
     await _designService.saveBookmarks(_bookmarks);
+    if (_sqliteActive && _sqliteDatabase != null) {
+      if (removing) {
+        await _sqliteDatabase!.removeFavourite(craftId);
+      } else {
+        await _sqliteDatabase!.addFavourite(craftId);
+      }
+    }
+  }
+
+  Future<void> clearBookmarks() async {
+    if (_bookmarks.isEmpty) return;
+    _bookmarks.clear();
+    notifyListeners();
+    await _designService.saveBookmarks(_bookmarks);
+    if (_sqliteActive && _sqliteDatabase != null) {
+      await _sqliteDatabase!.clearFavourites();
+    }
   }
 
   Future<void> markModuleCompleted(String craftId) async {

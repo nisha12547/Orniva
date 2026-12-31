@@ -14,9 +14,10 @@ class OrnivaSqliteDatabase {
   });
 
   static const String defaultDbName = 'orniva_jewellery.db';
-  static const int schemaVersion = 3;
+  static const int schemaVersion = 4;
   static const String jewelleryTable = 'jewellery_items';
   static const String designsTable = 'saved_designs';
+  static const String favouritesTable = 'saved_favourites';
 
   final String dbName;
   Database? _database;
@@ -52,6 +53,14 @@ class OrnivaSqliteDatabase {
               // Column already exists.
             }
           }
+        }
+        if (oldVersion < 4) {
+          await db.execute('''
+            CREATE TABLE IF NOT EXISTS $favouritesTable (
+              piece_id TEXT PRIMARY KEY,
+              saved_at TEXT NOT NULL
+            )
+          ''');
         }
       },
     );
@@ -99,6 +108,13 @@ class OrnivaSqliteDatabase {
         notes TEXT NOT NULL,
         created_at TEXT NOT NULL,
         updated_at TEXT NOT NULL
+      )
+    ''');
+
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS $favouritesTable (
+        piece_id TEXT PRIMARY KEY,
+        saved_at TEXT NOT NULL
       )
     ''');
   }
@@ -221,6 +237,34 @@ class OrnivaSqliteDatabase {
   Future<void> deleteDesign(String id) async {
     final db = await database;
     await db.delete(designsTable, where: 'id = ?', whereArgs: [id]);
+  }
+
+  Future<List<String>> getFavouriteIds() async {
+    final db = await database;
+    final rows = await db.query(favouritesTable, orderBy: 'saved_at DESC');
+    return rows.map((row) => row['piece_id'] as String).toList();
+  }
+
+  Future<void> addFavourite(String pieceId) async {
+    final db = await database;
+    await db.insert(
+      favouritesTable,
+      {
+        'piece_id': pieceId,
+        'saved_at': DateTime.now().toIso8601String(),
+      },
+      conflictAlgorithm: ConflictAlgorithm.replace,
+    );
+  }
+
+  Future<void> removeFavourite(String pieceId) async {
+    final db = await database;
+    await db.delete(favouritesTable, where: 'piece_id = ?', whereArgs: [pieceId]);
+  }
+
+  Future<void> clearFavourites() async {
+    final db = await database;
+    await db.delete(favouritesTable);
   }
 
   Future<void> close() async {

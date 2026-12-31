@@ -13,7 +13,7 @@ import 'design_screen.dart';
 import 'jewellery_detail_screen.dart';
 import 'my_designs_screen.dart';
 
-/// Displays saved heritage pieces and custom designs stored offline on device.
+/// Displays saved heritage jewellery favourites and custom designs stored locally.
 class SavedScreen extends StatelessWidget {
   const SavedScreen({
     super.key,
@@ -24,11 +24,60 @@ class SavedScreen extends StatelessWidget {
   final VoidCallback onExplore;
   final VoidCallback onOpenDesign;
 
+  Future<void> _removeFavouriteWithUndo(
+    BuildContext context,
+    OrnivaProvider provider,
+    JewelleryPiece piece,
+  ) async {
+    await provider.toggleBookmark(piece.id);
+    if (!context.mounted) return;
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text('Removed "${piece.name}" from Saved Collection'),
+          action: SnackBarAction(
+            label: 'Undo',
+            onPressed: () => provider.toggleBookmark(piece.id),
+          ),
+        ),
+      );
+  }
+
+  Future<void> _confirmClearAll(
+    BuildContext context,
+    OrnivaProvider provider,
+  ) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Clear saved jewellery?'),
+        content: const Text(
+          'Remove all bookmarked traditional jewellery items from your local favourites?',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: const Text('Clear all'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed == true) {
+      await provider.clearBookmarks();
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final provider = OrnivaScope.of(context);
     final colors = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
+    final isWide = AppSpacing.isWide(context);
     final savedPieces = provider.bookmarks
         .map(provider.findPieceById)
         .whereType<JewelleryPiece>()
@@ -64,14 +113,14 @@ class SavedScreen extends StatelessWidget {
         ),
         body: TabBarView(
           children: [
-            // Tab 1: Saved heritage jewellery pieces
+            // Tab 1: Saved heritage jewellery favourites (SQLite persisted)
             if (savedPieces.isEmpty)
               OrnivaPageContainer(
                 child: OrnivaEmptyState(
                   icon: Icons.bookmark_outline,
                   title: 'No saved jewellery yet',
                   message:
-                      'Open any jewellery piece and tap Save to build your offline collection.',
+                      'Open any jewellery piece and tap Save to keep favourites offline on this device.',
                   actionLabel: 'Explore Heritage',
                   onAction: onExplore,
                 ),
@@ -81,74 +130,104 @@ class SavedScreen extends StatelessWidget {
                 padding: const EdgeInsets.fromLTRB(0, AppSpacing.lg, 0, AppSpacing.xxxl),
                 child: OrnivaPageContainer(
                   child: Column(
-                    children: savedPieces.map((piece) {
-                      return Padding(
-                        padding: const EdgeInsets.only(bottom: AppSpacing.md),
-                        child: OrnivaInfoCard(
-                          padding: EdgeInsets.zero,
-                          onTap: () {
-                            provider.markPieceViewed(piece.id);
-                            Navigator.of(context).push(
-                              MaterialPageRoute<void>(
-                                builder: (_) => JewelleryDetailScreen(
-                                  piece: piece,
-                                  onDesignSimilar: onOpenDesign,
-                                ),
-                              ),
-                            );
-                          },
-                          child: Row(
-                            children: [
-                              SizedBox(
-                                width: 108,
-                                height: 108,
-                                child: JewelleryPhoto(piece: piece, fallbackIconSize: 28),
-                              ),
-                              Expanded(
-                                child: Padding(
-                                  padding: const EdgeInsets.all(AppSpacing.md),
-                                  child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                    children: [
-                                      Text(
-                                        piece.category.toUpperCase(),
-                                        style: textTheme.labelSmall?.copyWith(
-                                          color: colors.secondary,
-                                          fontWeight: FontWeight.w700,
-                                          letterSpacing: 1.0,
-                                        ),
-                                      ),
-                                      const SizedBox(height: 2),
-                                      Text(
-                                        piece.name,
-                                        maxLines: 2,
-                                        overflow: TextOverflow.ellipsis,
-                                        style: textTheme.titleMedium,
-                                      ),
-                                      const SizedBox(height: 4),
-                                      Text(
-                                        '${piece.region} • ${piece.metalLabel}',
-                                        maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
-                                        style: textTheme.bodySmall,
-                                      ),
-                                    ],
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              '${AppFormatters.pluralize(savedPieces.length, 'favourite')} saved offline',
+                              style: textTheme.bodySmall,
+                            ),
+                          ),
+                          TextButton.icon(
+                            onPressed: () => _confirmClearAll(context, provider),
+                            icon: const Icon(Icons.clear_all_rounded, size: 18),
+                            label: const Text('Clear all'),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: AppSpacing.sm),
+                      GridView.builder(
+                        shrinkWrap: true,
+                        physics: const NeverScrollableScrollPhysics(),
+                        itemCount: savedPieces.length,
+                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: isWide ? 2 : 1,
+                          crossAxisSpacing: AppSpacing.md,
+                          mainAxisSpacing: AppSpacing.md,
+                          mainAxisExtent: 112,
+                        ),
+                        itemBuilder: (context, index) {
+                          final piece = savedPieces[index];
+                          return OrnivaInfoCard(
+                            padding: EdgeInsets.zero,
+                            onTap: () {
+                              provider.markPieceViewed(piece.id);
+                              Navigator.of(context).push(
+                                MaterialPageRoute<void>(
+                                  builder: (_) => JewelleryDetailScreen(
+                                    piece: piece,
+                                    onDesignSimilar: onOpenDesign,
                                   ),
                                 ),
-                              ),
-                              IconButton(
-                                tooltip: 'Remove from saved',
-                                onPressed: () => provider.toggleBookmark(piece.id),
-                                icon: const Icon(
-                                  Icons.bookmark_remove_outlined,
-                                  color: AppColors.maroon,
+                              );
+                            },
+                            child: Row(
+                              children: [
+                                SizedBox(
+                                  width: 110,
+                                  height: 112,
+                                  child: JewelleryPhoto(piece: piece, fallbackIconSize: 28),
                                 ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      );
-                    }).toList(),
+                                Expanded(
+                                  child: Padding(
+                                    padding: const EdgeInsets.all(AppSpacing.md),
+                                    child: Column(
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      mainAxisAlignment: MainAxisAlignment.center,
+                                      children: [
+                                        Text(
+                                          piece.category.toUpperCase(),
+                                          style: textTheme.labelSmall?.copyWith(
+                                            color: colors.secondary,
+                                            fontWeight: FontWeight.w700,
+                                            letterSpacing: 1.0,
+                                          ),
+                                        ),
+                                        const SizedBox(height: 2),
+                                        Text(
+                                          piece.name,
+                                          maxLines: 2,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: textTheme.titleMedium,
+                                        ),
+                                        const SizedBox(height: 2),
+                                        Text(
+                                          '${piece.region} • ${piece.metalLabel}',
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: textTheme.bodySmall,
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                                IconButton(
+                                  tooltip: 'Remove from saved',
+                                  onPressed: () =>
+                                      _removeFavouriteWithUndo(context, provider, piece),
+                                  icon: const Icon(
+                                    Icons.bookmark_remove_outlined,
+                                    color: AppColors.maroon,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          );
+                        },
+                      ),
+                    ],
                   ),
                 ),
               ),

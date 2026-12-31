@@ -15,3 +15,7 @@ git_commit__-m_[RSHIFT]'[LSHIFT]O[BACKSPACE][LSHIFT]Implemented_design_editor[RS
 git_push
 [LSHIFT]Prompt_20-_[BACKSPACE][BACKSPACE]_-_[LSHIFT]Export_and_[LSHIFT]Share_[LSHIFT]Designs[RSHIFT]
 [LSHIFT]Imp[BACKSPACE][BACKSPACE][BACKSPACE][LSHIFT]Allow_users_to_export_completed_jewellery_designs_as_image_d[BACKSPACE]files_and_share_them_through_[LSHIFT]Android_sharing_options._[LSHIFT]Include_preview,_export_confiran[BACKSPACE][BACKSPACE]mation_and_error_handling._[LSHIFT]Export_the_actual_customised_design_[BACKSPACE],_nit[BACKSPACE][BACKSPACE]ot_a_placeholder_image.git_add_.
+git_commit_-m_[RSHIFT]'[LSHIFT]Implemented_save_ana[BACKSPACE]d_manage_functionality[RSHIFT]'
+git_puhs[BACKSPACE][BACKSPACE]sh
+[LSHIFT]Prompt_21_-_[LSHIFT]Saved_[LSHIFT]Jewellery_[LSHIFT]Collectu[BACKSPACE]ion[RSHIFT]
+[LSHIFT]Create_a_compa[BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][LSHIFT]Implement_a_personal_collection_for_traditina[BACKSPACE][BACKSPACE]onal_jewellry_i[BACKSPACE][BACKSPACE]._[LSHIFT]Users_must_be_al[BACKSPACE]ble_to_save,_remove_and_revisit_jewellery_items._[LSHIFT]Store_favourites_locally_and_preserve_them_after_restarting_the_e[BACKSPACE]application.git_add_.
