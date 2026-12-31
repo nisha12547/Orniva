@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../database/local_database.dart';
+import '../models/jewellery_category.dart';
 import '../models/jewellery_craft.dart';
 import '../models/jewellery_design.dart';
 import '../models/jewellery_piece.dart';
@@ -31,6 +32,8 @@ class OrnivaProvider extends ChangeNotifier {
   bool get hasCompletedOnboarding => _hasCompletedOnboarding;
   ThemeMode get themeMode => _themeMode;
   List<JewelleryCraft> get crafts => _learningService.getAllCrafts();
+  List<JewelleryCategory> get jewelleryCategories =>
+      _learningService.getJewelleryCategories();
   List<JewelleryPiece> get featuredPieces => _learningService.getFeaturedPieces();
   List<RegionalCollection> get regionalCollections =>
       _learningService.getRegionalCollections();
@@ -50,6 +53,9 @@ class OrnivaProvider extends ChangeNotifier {
 
   List<JewelleryPiece> piecesForRegion(String region) =>
       _learningService.getPiecesByRegion(region);
+
+  List<JewelleryPiece> piecesForCategory(String categoryId) =>
+      _learningService.getPiecesByCategoryId(categoryId);
 
   Future<void> initialize() async {
     if (_isInitialized) return;

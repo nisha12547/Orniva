@@ -4,14 +4,17 @@ import '../constants/app_colors.dart';
 import '../constants/app_constants.dart';
 import '../constants/app_spacing.dart';
 import '../constants/jewellery_options.dart';
+import '../models/jewellery_category.dart';
 import '../models/jewellery_piece.dart';
 import '../providers/orniva_provider.dart';
+import '../widgets/jewellery_categories_grid.dart';
 import '../widgets/jewellery_detail_sheet.dart';
 import '../widgets/jewellery_photo.dart';
 import '../widgets/orniva_info_card.dart';
 import '../widgets/orniva_logo.dart';
 import '../widgets/orniva_page_container.dart';
 import '../widgets/orniva_section_header.dart';
+import 'category_collection_screen.dart';
 
 class DashboardScreen extends StatefulWidget {
   const DashboardScreen({
@@ -47,6 +50,17 @@ class _DashboardScreenState extends State<DashboardScreen> {
       piece: piece,
       onExplore: widget.onExploreLearn,
       onDesignSimilar: widget.onOpenDesign,
+    );
+  }
+
+  void _openCategory(JewelleryCategory category) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => CategoryCollectionScreen(
+          category: category,
+          onOpenDesign: widget.onOpenDesign,
+        ),
+      ),
     );
   }
 
@@ -334,7 +348,13 @@ class _DashboardScreenState extends State<DashboardScreen> {
               ),
               const SizedBox(height: AppSpacing.xxl),
 
-              // 4. Popular categories (interactive filter chips)
+              // 4. Jewellery Categories (8 collections)
+              const OrnivaSectionHeader(title: 'Jewellery Categories'),
+              const SizedBox(height: AppSpacing.md),
+              JewelleryCategoriesGrid(onSelectCategory: _openCategory),
+              const SizedBox(height: AppSpacing.xxl),
+
+              // 5. Popular craft styles (interactive filter chips)
               OrnivaSectionHeader(
                 title: 'Popular Categories',
                 actionLabel: _selectedCategory == 'All' ? null : 'Reset',

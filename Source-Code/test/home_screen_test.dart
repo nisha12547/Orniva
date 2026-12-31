@@ -45,6 +45,8 @@ void main() {
     await tester.pumpWidget(const OrnivaApp(showSplash: false));
     await tester.pumpAndSettle();
 
+    await tester.ensureVisible(find.widgetWithText(FilterChip, 'Temple'));
+    await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(FilterChip, 'Temple'));
     await tester.pumpAndSettle();
 
@@ -62,6 +64,8 @@ void main() {
     await tester.pumpWidget(const OrnivaApp(showSplash: false));
     await tester.pumpAndSettle();
 
+    await tester.ensureVisible(find.text('Jaipur Kundan Bridal Haar').first);
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Jaipur Kundan Bridal Haar').first);
     await tester.pumpAndSettle();
 

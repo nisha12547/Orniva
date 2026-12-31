@@ -3,12 +3,14 @@ import 'package:material_ui/material_ui.dart';
 import '../constants/app_colors.dart';
 import '../constants/app_spacing.dart';
 import '../constants/jewellery_options.dart';
+import '../models/jewellery_category.dart';
 import '../models/jewellery_piece.dart';
 import '../providers/orniva_provider.dart';
 import '../utils/formatters.dart';
 import '../widgets/jewellery_photo.dart';
 import '../widgets/orniva_page_container.dart';
 import '../widgets/orniva_section_header.dart';
+import 'category_collection_screen.dart';
 import 'jewellery_detail_screen.dart';
 
 /// Explore screen showcasing traditional Indian jewellery with photos, filters, and detail navigation.
@@ -46,6 +48,17 @@ class _LearnScreenState extends State<LearnScreen> {
         builder: (_) => JewelleryDetailScreen(
           piece: piece,
           onDesignSimilar: widget.onOpenDesign,
+        ),
+      ),
+    );
+  }
+
+  void _openCategory(JewelleryCategory category) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => CategoryCollectionScreen(
+          category: category,
+          onOpenDesign: widget.onOpenDesign,
         ),
       ),
     );
@@ -126,6 +139,24 @@ class _LearnScreenState extends State<LearnScreen> {
                             setState(() => _searchQuery = '');
                           },
                         ),
+                ),
+              ),
+              const SizedBox(height: AppSpacing.lg),
+              const OrnivaSectionHeader(title: 'Browse by Jewellery Type'),
+              const SizedBox(height: AppSpacing.sm),
+              SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: Row(
+                  children: provider.jewelleryCategories.map((cat) {
+                    return Padding(
+                      padding: const EdgeInsets.only(right: AppSpacing.sm),
+                      child: ActionChip(
+                        avatar: Icon(cat.icon, size: 16, color: cat.accentColor),
+                        label: Text(cat.name),
+                        onPressed: () => _openCategory(cat),
+                      ),
+                    );
+                  }).toList(),
                 ),
               ),
               const SizedBox(height: AppSpacing.lg),

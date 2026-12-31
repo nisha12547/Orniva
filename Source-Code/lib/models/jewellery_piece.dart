@@ -5,6 +5,7 @@ class JewelleryPiece {
     required this.id,
     required this.name,
     required this.craftId,
+    required this.categoryId,
     required this.category,
     required this.region,
     required this.era,
@@ -19,6 +20,7 @@ class JewelleryPiece {
   final String id;
   final String name;
   final String craftId;
+  final String categoryId;
   final String category;
   final String region;
   final String era;
