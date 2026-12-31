@@ -7,3 +7,7 @@ git_branch_-[LSHIFT]M_main
 git_push_-u_origin_main
 git_pull_origin_main_--allow-unrelated-histories
 [UP][UP][UP][UP][UP]
+[UP][UP][DOWN][DOWN]
+[UP][UP][DOWN][DOWN][DOWN][DOWN][UP]
+[LSHIFT]Prompt_3_-_[LSHIFT]Project_[LSHIFT]Architecture[RSHIFT]
+[LSHIFT]Organise_the_project_into_screens,_widgets,_models,_services,_database,_providers,_assets,_constatnt[BACKSPACE][BACKSPACE][BACKSPACE]nts_and_utilities._[LSHIFT]Use_clean,_reusb[BACKSPACE]able_[LSHIFT]Flutter_architecture._[LSHIFT]Avoid_duplicate_files_and_unnecessary_depem[BACKSPACE]ndencies,[BACKSPACE]._[LSHIFT]Do_not_create_backend_folders_or_es[BACKSPACE][BACKSPACE]server_files.git_add_.

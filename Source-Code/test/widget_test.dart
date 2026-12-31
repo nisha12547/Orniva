@@ -1,10 +1,16 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:orniva/app.dart';
 
 void main() {
+  setUp(() {
+    SharedPreferences.setMockInitialValues({});
+  });
+
   testWidgets('ORNIVA app shell renders navigation', (tester) async {
     await tester.pumpWidget(const OrnivaApp());
+    await tester.pumpAndSettle();
 
     expect(find.text('ORNIVA'), findsOneWidget);
     expect(find.text('Home'), findsOneWidget);
@@ -15,6 +21,7 @@ void main() {
 
   testWidgets('ORNIVA navigates between tabs', (tester) async {
     await tester.pumpWidget(const OrnivaApp());
+    await tester.pumpAndSettle();
 
     await tester.tap(find.text('Learn'));
     await tester.pumpAndSettle();

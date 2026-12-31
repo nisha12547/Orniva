@@ -1,6 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../core/app_constants.dart';
+import '../constants/app_constants.dart';
+import '../providers/orniva_provider.dart';
+import '../utils/formatters.dart';
+import '../widgets/orniva_info_card.dart';
+import '../widgets/orniva_section_header.dart';
 
 class DashboardScreen extends StatelessWidget {
   const DashboardScreen({
@@ -16,26 +20,47 @@ class DashboardScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
+    final provider = OrnivaScope.of(context);
 
     return SafeArea(
       child: ListView(
         padding: const EdgeInsets.fromLTRB(20, 18, 20, 24),
         children: [
-          Text(
-            AppConstants.appName,
-            style: textTheme.headlineMedium?.copyWith(
-              fontWeight: FontWeight.w800,
-              letterSpacing: 1.5,
-            ),
+          Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      AppConstants.appName,
+                      style: textTheme.headlineMedium?.copyWith(
+                        fontWeight: FontWeight.w800,
+                        letterSpacing: 1.5,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      AppConstants.appTagline,
+                      style: textTheme.bodyMedium?.copyWith(
+                        color: colors.onSurfaceVariant,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              IconButton(
+                tooltip: 'Toggle theme',
+                onPressed: provider.toggleThemeMode,
+                icon: Icon(
+                  provider.themeMode == ThemeMode.dark
+                      ? Icons.light_mode_outlined
+                      : Icons.dark_mode_outlined,
+                ),
+              ),
+            ],
           ),
-          const SizedBox(height: 4),
-          Text(
-            AppConstants.appTagline,
-            style: textTheme.titleMedium?.copyWith(
-              color: colors.onSurfaceVariant,
-            ),
-          ),
-          const SizedBox(height: 24),
+          const SizedBox(height: 20),
           Container(
             padding: const EdgeInsets.all(22),
             decoration: BoxDecoration(
@@ -94,6 +119,54 @@ class DashboardScreen extends StatelessWidget {
                 ),
               ],
             ),
+          ),
+          const SizedBox(height: 24),
+          const OrnivaSectionHeader(title: 'Overview'),
+          const SizedBox(height: 8),
+          Row(
+            children: [
+              Expanded(
+                child: OrnivaInfoCard(
+                  onTap: onExploreLearn,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Icon(Icons.menu_book_outlined, color: colors.primary),
+                      const SizedBox(height: 10),
+                      Text(
+                        AppFormatters.pluralize(provider.crafts.length, 'Craft'),
+                        style: textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+                      ),
+                      Text(
+                        '${provider.completedModules.length} completed',
+                        style: textTheme.bodySmall?.copyWith(color: colors.onSurfaceVariant),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: OrnivaInfoCard(
+                  onTap: onOpenDesign,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Icon(Icons.auto_awesome_outlined, color: colors.secondary),
+                      const SizedBox(height: 10),
+                      Text(
+                        AppFormatters.pluralize(provider.designs.length, 'Design'),
+                        style: textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+                      ),
+                      Text(
+                        '${provider.bookmarks.length} bookmarked',
+                        style: textTheme.bodySmall?.copyWith(color: colors.onSurfaceVariant),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
           ),
         ],
       ),
