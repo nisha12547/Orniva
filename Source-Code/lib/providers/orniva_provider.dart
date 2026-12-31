@@ -28,6 +28,7 @@ class OrnivaProvider extends ChangeNotifier {
   OrnivaSqliteDatabase? _sqliteDatabase;
 
   bool _isInitialized = false;
+  Future<void>? _initFuture;
   bool _sqliteActive = false;
   ThemeMode _themeMode = ThemeMode.system;
   UserPreferences _userPreferences = const UserPreferences();
@@ -144,8 +145,12 @@ class OrnivaProvider extends ChangeNotifier {
         .toList();
   }
 
-  Future<void> initialize() async {
-    if (_isInitialized) return;
+  Future<void> initialize() {
+    if (_isInitialized) return Future.value();
+    return _initFuture ??= _performInitialize();
+  }
+
+  Future<void> _performInitialize() async {
 
     // Load structured jewellery catalog from local SQLite when available (non-web).
     if (!kIsWeb) {

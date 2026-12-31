@@ -45,3 +45,12 @@ git_pu[BACKSPACE][BACKSPACE]commit_-m_[RSHIFT][LSHIFT][RSHIFT]'[LSHIFT]O[BACKSPA
 git_push
 [LSHIFT]Prompt_27_-_[LSHIFT]Responsice[BACKSPACE][BACKSPACE]ve_[LSHIFT]UI_and_[LSHIFT]Overflow_fic[BACKSPACE]xes[RSHIFT]
 [LSHIFT]Inspect_every_screen_for_[LSHIFT]Render[LSHIFT]G[BACKSPACE][LSHIFT]Flex_overfo[BACKSPACE]loe[BACKSPACE]w,_clipped_content,_incorrect_image_six[BACKSPACE]zing_[BACKSPACE],_kw[BACKSPACE]eyboard_overlap_and_layout_problems._[LSHIFT]Fix_issues_using_[LSHIFT]SIngle[BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE]ingle[LSHIFT]Child[LSHIFT]Scrooll[BACKSPACE][BACKSPACE][BACKSPACE]ll[LSHIFT]View,_[LSHIFT]List[LSHIFT]View,_[LSHIFT]Expanded,_[LSHIFT]Flexible_and_responsic[BACKSPACE]b[BACKSPACE]ve_layouts_where_appropriate._[LSHIFT]Test_different_andorid[BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE]roid_screen_sizes.git_add_.
+git_commit_-m_[LSHIFT]'[LSHIFT]Implemented_offline_functionality[RSHIFT]'
+git_push
+[LSHIFT]Prompt_28_-_[LSHIFT]Complete_[LSHIFT]Bug_[LSHIFT]Fixing[RSHIFT]
+[LSHIFT]Run_flutter_n[BACKSPACE]am[BACKSPACE]nalau[BACKSPACE]yze_and_flutter_test._[LSHIFT]Fix_compilation_errors_[BACKSPACE],_warnings,_runtime_exceptions,_database_issues,_navigation_problems_and_broken_inera[BACKSPACE][BACKSPACE][BACKSPACE]ter+[BACKSPACE]actions._[LSHIFT]Remove_unused_imports_and_unnec[BACKSPACE][BACKSPACE]ecessary_dependencies._[LSHIFT]Do_not_disable_lint_rules_to_hide_problems.
+[LSHIFT]Prompt_29_-_[LSHIFT]Final_[LSHIFT]Apll[BACKSPACE][BACKSPACE]plication_[LSHIFT][LSHIFT]Testing[RSHIFT]'[BACKSPACE][RSHIFT]
+[LSHIFT]Perfr[BACKSPACE]orm_x[BACKSPACE]complete_end-to-end_testing_of_[LSHIFT]ORNIVA.__[LSHIFT][BACKSPACE][LSHIFT]Verify_onboarding,_navigation,_jewellery_exploration,_searcg[BACKSPACE]h,_filters,_saves[BACKSPACE]d_collecy[BACKSPACE]tions,_quizzes,_profile,_design_sti[BACKSPACE]udo[BACKSPACE]io,_customisation,_local_saving,_editing,_deletion_and_image_export._[LSHIFT]Verify_that_saved_designs_remain_intact_s[BACKSPACE]after_restarting_the_application._[LSHIFT]Fix_all_discovered_issues.[BACKSPACE]continue_the_process
+git_add_.
+git_commit_-m_[RSHIFT]'[LSHIFT]Implemented_bug_fic[BACKSPACE]xing_[RSHIFT][BACKSPACE][RSHIFT]'
+git_push
