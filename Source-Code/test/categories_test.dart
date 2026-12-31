@@ -64,6 +64,6 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byType(JewelleryDetailScreen), findsOneWidget);
-    expect(find.text('About This Piece'), findsOneWidget);
+    expect(find.text('Overview'), findsOneWidget);
   });
 }

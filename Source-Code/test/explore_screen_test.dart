@@ -67,7 +67,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byType(JewelleryDetailScreen), findsOneWidget);
-    expect(find.text('About This Piece'), findsOneWidget);
+    expect(find.text('Overview'), findsOneWidget);
     expect(find.text('Craft Tradition: Kundan Jewellery'), findsOneWidget);
     expect(find.text('Design similar'), findsOneWidget);
 

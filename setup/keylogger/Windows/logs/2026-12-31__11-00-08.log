@@ -43,3 +43,7 @@ git_commit_-m_[RSHIFT]'[LSHIFT]Implemented_categi[BACKSPACE]ories[RSHIFT]'[LEFT]
 git_push
 [LSHIFT]Prompt_11-_[BACKSPACE][BACKSPACE]_-_[LSHIFT]Jewellery_database[RSHIFT]
 [LSHIFT]Create_strucy[BACKSPACE]tured_jewellery_data_containinng_[BACKSPACE][BACKSPACE][BACKSPACE]g_names,_descriptions,_origins,_regions,_material,_history,_cultural_significance_and_traditional_usage._[LSHIFT]Usec[BACKSPACE]_res[BACKSPACE]usable_[LSHIFT]dart_models_and_[LSHIFT]SQLite_for_local_storage._[LSHIFT]Do_nor_[BACKSPACE]t_[BACKSPACE][BACKSPACE][BACKSPACE]t_use_cloud_databases.git_add_.
+git_commit_-m_[RSHIFT]'[LSHIFT]O[BACKSPACE][LSHIFT]Implemented_[LSHIFT]Jewell[BACKSPACE]lery_categories[RSHIFT]'
+go[BACKSPACE]it_push
+[LSHIFT]Prompt_12_-_[LSHIFT]Jewellery_[LSHIFT]Details[RSHIFT]
+[LSHIFT]Build_details[BACKSPACE]ed_jewellery_o[BACKSPACE]information_screens_with_large_photographs,_jewellery_names,_origin,_historical_background,_materials,_cultural_significance_and_traditional_uses._[LSHIFT]Include_a_working_save_option.git_add_.

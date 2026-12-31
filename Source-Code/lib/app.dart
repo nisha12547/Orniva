@@ -93,8 +93,10 @@ class _OrnivaAppState extends State<OrnivaApp> {
       AppRoutes.designIndex => const DesignScreen(
           key: ValueKey(AppRoutes.designIndex),
         ),
-      AppRoutes.savedIndex => const SavedScreen(
-          key: ValueKey(AppRoutes.savedIndex),
+      AppRoutes.savedIndex => SavedScreen(
+          key: const ValueKey(AppRoutes.savedIndex),
+          onExplore: () => _navigateTo(AppRoutes.exploreIndex),
+          onOpenDesign: () => _navigateTo(AppRoutes.designIndex),
         ),
       AppRoutes.profileIndex => const ProfileScreen(
           key: ValueKey(AppRoutes.profileIndex),
