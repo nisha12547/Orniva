@@ -1,0 +1,12 @@
+abstract final class AppConstants {
+  static const String appName = 'ORNIVA';
+  static const String appTitle = 'ORNIVA – Traditional Jewellery Learning & Design';
+  static const String appTagline = 'Traditional jewellery learning & design studio';
+  static const String appVersion = '1.0.0';
+
+  // Local SharedPreferences keys (offline-only, no backend).
+  static const String savedDesignsKey = 'orniva_saved_designs_v1';
+  static const String bookmarksKey = 'orniva_bookmarks_v1';
+  static const String quizProgressKey = 'orniva_quiz_progress_v1';
+  static const String themeModeKey = 'orniva_theme_mode_v1';
+}

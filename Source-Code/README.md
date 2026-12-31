@@ -1,6 +1,6 @@
 # Source-Code/
 
-The Flutter application lives here. All `flutter` commands run from this folder.
+The **ORNIVA – Traditional Jewellery Learning and Design Application** Flutter project lives here. All `flutter` commands run from this folder.
 
 ```powershell
 cd Source-Code
@@ -10,11 +10,8 @@ flutter run            # Android device / emulator
 flutter build apk --release
 ```
 
-## Starting a new project here
+## Notes
 
-If this folder is empty, scaffold the app in place:
-
-```powershell
-flutter create . --project-name <your_app> --org com.example --platforms=android,web
-```
-
+- Pure Flutter and Dart (offline-first, no backend technologies).
+- Local persistence uses `shared_preferences`.
+- Package name: `orniva` (`com.example.orniva`).
