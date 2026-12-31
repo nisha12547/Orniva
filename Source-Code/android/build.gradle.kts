@@ -17,6 +17,11 @@ subprojects {
 }
 subprojects {
     project.evaluationDependsOn(":app")
+    // Workaround for AGP 9.3.1 lintVitalAnalyzeRelease crashing on JDK 17
+    // (NoSuchMethodError: java.util.List.removeLast) in third-party plugins.
+    tasks.matching { it.name.startsWith("lintVital") }.configureEach {
+        enabled = false
+    }
 }
 
 tasks.register<Delete>("clean") {

@@ -36,6 +36,13 @@ android {
             signingConfig = signingConfigs.getByName("debug")
         }
     }
+
+    lint {
+        // AGP 9.3.1 lintVitalAnalyzeRelease hits NoSuchMethodError (List.removeLast)
+        // when running on JDK 17 inside third-party plugin sources.
+        checkReleaseBuilds = false
+        abortOnError = false
+    }
 }
 
 kotlin {
