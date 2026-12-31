@@ -10,6 +10,7 @@ import '../models/jewellery_filter.dart';
 import '../models/jewellery_piece.dart';
 import '../models/learning_stats.dart';
 import '../models/quiz_question.dart';
+import '../models/user_preferences.dart';
 import '../services/design_service.dart';
 import '../services/learning_service.dart';
 
@@ -29,6 +30,7 @@ class OrnivaProvider extends ChangeNotifier {
   bool _isInitialized = false;
   bool _sqliteActive = false;
   ThemeMode _themeMode = ThemeMode.system;
+  UserPreferences _userPreferences = const UserPreferences();
   List<JewelleryPiece> _catalogPieces = LearningService.featuredPieces;
   List<QuizQuestion> _quizQuestions = LearningService.quizQuestions;
   List<QuizResultRecord> _quizResults = [];
@@ -43,6 +45,7 @@ class OrnivaProvider extends ChangeNotifier {
   bool get hasCompletedOnboarding => _hasCompletedOnboarding;
   bool _hasCompletedOnboarding = false;
   ThemeMode get themeMode => _themeMode;
+  UserPreferences get userPreferences => _userPreferences;
   List<JewelleryCraft> get crafts => _learningService.getAllCrafts();
   List<JewelleryCategory> get jewelleryCategories =>
       _learningService.getJewelleryCategories();
@@ -191,6 +194,7 @@ class OrnivaProvider extends ChangeNotifier {
     _completedModules = await _designService.loadCompletedModules();
     _quizScores = await _designService.loadQuizScores();
     _recentlyViewedIds = await _designService.loadRecentlyViewed();
+    _userPreferences = await _designService.loadUserPreferences();
     final savedTheme = await _designService.loadThemeModeName();
     _themeMode = _parseThemeMode(savedTheme);
     _hasCompletedOnboarding = await _designService.loadOnboardingCompleted();
@@ -308,6 +312,45 @@ class OrnivaProvider extends ChangeNotifier {
     _recentlyViewedIds = [];
     notifyListeners();
     await _designService.saveRecentlyViewed(_recentlyViewedIds);
+  }
+
+  Future<void> updateUserPreferences(UserPreferences preferences) async {
+    _userPreferences = preferences;
+    notifyListeners();
+    await _designService.saveUserPreferences(preferences);
+  }
+
+  Future<void> resetUserPreferences() async {
+    _userPreferences = const UserPreferences();
+    _themeMode = ThemeMode.system;
+    notifyListeners();
+    await _designService.saveUserPreferences(_userPreferences);
+    await _designService.saveThemeModeName(ThemeMode.system.name);
+  }
+
+  Future<void> resetAllProgressAndData() async {
+    _designs = [];
+    _bookmarks.clear();
+    _completedModules.clear();
+    _quizScores = {};
+    _quizResults = [];
+    _recentlyViewedIds = [];
+    _userPreferences = const UserPreferences();
+    _themeMode = ThemeMode.system;
+    notifyListeners();
+
+    await _designService.saveDesigns(const []);
+    await _designService.saveBookmarks(const {});
+    await _designService.saveCompletedModules(const {});
+    await _designService.saveQuizScores(const {});
+    await _designService.saveRecentlyViewed(const []);
+    await _designService.saveUserPreferences(_userPreferences);
+    await _designService.saveThemeModeName(ThemeMode.system.name);
+
+    if (_sqliteActive && _sqliteDatabase != null) {
+      await _sqliteDatabase!.clearFavourites();
+      await _sqliteDatabase!.clearDesignsAndQuizResults();
+    }
   }
 
   Future<void> recordQuizScore(String quizId, int score, {int total = 1}) async {

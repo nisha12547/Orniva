@@ -10,7 +10,9 @@ abstract final class AppTheme {
     'serif',
   ];
 
-  static ThemeData get light => _buildTheme(
+  static ThemeData get light => buildLight();
+
+  static ThemeData buildLight({bool useClassicSerif = true}) => _buildTheme(
         colorScheme: const ColorScheme(
           brightness: Brightness.light,
           primary: AppColors.maroon,
@@ -46,9 +48,12 @@ abstract final class AppTheme {
           inversePrimary: AppColors.goldLight,
         ),
         scaffoldColor: AppColors.creamBackground,
+        useClassicSerif: useClassicSerif,
       );
 
-  static ThemeData get dark => _buildTheme(
+  static ThemeData get dark => buildDark();
+
+  static ThemeData buildDark({bool useClassicSerif = true}) => _buildTheme(
         colorScheme: const ColorScheme(
           brightness: Brightness.dark,
           primary: AppColors.maroonDarkPrimary,
@@ -84,34 +89,37 @@ abstract final class AppTheme {
           inversePrimary: AppColors.maroon,
         ),
         scaffoldColor: AppColors.obsidianBackground,
+        useClassicSerif: useClassicSerif,
       );
 
   static ThemeData _buildTheme({
     required ColorScheme colorScheme,
     required Color scaffoldColor,
+    required bool useClassicSerif,
   }) {
     final baseText = Typography.material2021(colorScheme: colorScheme).englishLike;
+    final displayFallback = useClassicSerif ? _displayFontFallback : null;
     final textTheme = baseText.copyWith(
       displaySmall: baseText.displaySmall?.copyWith(
-        fontFamilyFallback: _displayFontFallback,
+        fontFamilyFallback: displayFallback,
         fontWeight: FontWeight.w700,
         letterSpacing: 0.4,
         color: colorScheme.onSurface,
       ),
       headlineMedium: baseText.headlineMedium?.copyWith(
-        fontFamilyFallback: _displayFontFallback,
+        fontFamilyFallback: displayFallback,
         fontWeight: FontWeight.w700,
         letterSpacing: 1.0,
         color: colorScheme.onSurface,
       ),
       headlineSmall: baseText.headlineSmall?.copyWith(
-        fontFamilyFallback: _displayFontFallback,
+        fontFamilyFallback: displayFallback,
         fontWeight: FontWeight.w700,
         letterSpacing: 0.4,
         color: colorScheme.onSurface,
       ),
       titleLarge: baseText.titleLarge?.copyWith(
-        fontFamilyFallback: _displayFontFallback,
+        fontFamilyFallback: displayFallback,
         fontWeight: FontWeight.w700,
         letterSpacing: 0.2,
         color: colorScheme.onSurface,

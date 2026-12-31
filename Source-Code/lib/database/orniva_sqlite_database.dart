@@ -317,6 +317,12 @@ class OrnivaSqliteDatabase {
     await db.delete(favouritesTable);
   }
 
+  Future<void> clearDesignsAndQuizResults() async {
+    final db = await database;
+    await db.delete(designsTable);
+    await db.delete(quizResultsTable);
+  }
+
   Future<List<QuizQuestion>> getQuizQuestions({String? mode}) async {
     final db = await database;
     final rows = mode == null

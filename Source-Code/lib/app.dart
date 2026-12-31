@@ -164,9 +164,22 @@ class _OrnivaAppState extends State<OrnivaApp> {
           return MaterialApp(
             title: AppConstants.appTitle,
             debugShowCheckedModeBanner: false,
-            theme: AppTheme.light,
-            darkTheme: AppTheme.dark,
+            theme: AppTheme.buildLight(
+              useClassicSerif: _provider.userPreferences.useClassicSerif,
+            ),
+            darkTheme: AppTheme.buildDark(
+              useClassicSerif: _provider.userPreferences.useClassicSerif,
+            ),
             themeMode: _provider.themeMode,
+            builder: (context, child) {
+              final mediaQuery = MediaQuery.of(context);
+              return MediaQuery(
+                data: mediaQuery.copyWith(
+                  textScaler: TextScaler.linear(_provider.userPreferences.fontScale),
+                ),
+                child: child ?? const SizedBox.shrink(),
+              );
+            },
             home: AnimatedSwitcher(
               duration: const Duration(milliseconds: 500),
               switchInCurve: Curves.easeOutCubic,

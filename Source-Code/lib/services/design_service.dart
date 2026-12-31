@@ -1,6 +1,9 @@
+import 'dart:convert';
+
 import '../constants/app_constants.dart';
 import '../database/local_database.dart';
 import '../models/jewellery_design.dart';
+import '../models/user_preferences.dart';
 
 class DesignService {
   DesignService(this._database);
@@ -73,5 +76,29 @@ class DesignService {
 
   Future<void> saveRecentlyViewed(List<String> pieceIds) async {
     await _database.writeStringList(AppConstants.recentlyViewedKey, pieceIds);
+  }
+
+  Future<UserPreferences> loadUserPreferences() async {
+    final raw = await _database.readString(AppConstants.userPreferencesKey);
+    if (raw == null || raw.isEmpty) return const UserPreferences();
+    try {
+      final decoded = jsonDecode(raw);
+      if (decoded is Map<String, dynamic>) {
+        return UserPreferences.fromJson(decoded);
+      }
+      if (decoded is Map) {
+        return UserPreferences.fromJson(Map<String, dynamic>.from(decoded));
+      }
+    } on FormatException {
+      return const UserPreferences();
+    }
+    return const UserPreferences();
+  }
+
+  Future<void> saveUserPreferences(UserPreferences preferences) async {
+    await _database.writeString(
+      AppConstants.userPreferencesKey,
+      jsonEncode(preferences.toJson()),
+    );
   }
 }
