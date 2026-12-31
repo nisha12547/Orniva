@@ -14,7 +14,7 @@ class OrnivaSqliteDatabase {
   });
 
   static const String defaultDbName = 'orniva_jewellery.db';
-  static const int schemaVersion = 1;
+  static const int schemaVersion = 2;
   static const String jewelleryTable = 'jewellery_items';
   static const String designsTable = 'saved_designs';
 
@@ -33,6 +33,11 @@ class OrnivaSqliteDatabase {
       onCreate: (db, version) async {
         await createSchema(db);
         await seedCatalog(db, LearningService.featuredPieces);
+      },
+      onUpgrade: (db, oldVersion, newVersion) async {
+        if (oldVersion < 2) {
+          await seedCatalog(db, LearningService.featuredPieces);
+        }
       },
     );
     return _database!;

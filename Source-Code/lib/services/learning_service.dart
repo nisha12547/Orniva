@@ -261,7 +261,7 @@ class LearningService {
           'Worn for bridal receptions, Pongal festivities, and classical concerts.',
       accentColor: Color(0xFF9B1B30),
       icon: Icons.flare_outlined,
-      imagePath: 'assets/images/thanjavur_lakshmi_set.jpg',
+      imagePath: 'assets/images/chettinad_kemp_chandbali.jpg',
     ),
 
     // Bangles
@@ -287,7 +287,7 @@ class LearningService {
           'Essential anchors of bridal bangle stacks and milestone family gifts.',
       accentColor: Color(0xFFB08427),
       icon: Icons.radio_button_unchecked_rounded,
-      imagePath: 'assets/images/royal_meenakari_jhumka.jpg',
+      imagePath: 'assets/images/jaipur_meenakari_kada.jpg',
     ),
     JewelleryPiece(
       id: 'hyderabadi_polki_chooda',
@@ -311,7 +311,7 @@ class LearningService {
           'Presented by the bride’s maternal family during wedding rituals and worn throughout the first festival cycle.',
       accentColor: Color(0xFF7A1E2C),
       icon: Icons.radio_button_unchecked_rounded,
-      imagePath: 'assets/images/jaipur_kundan_haar.jpg',
+      imagePath: 'assets/images/hyderabadi_polki_chooda.jpg',
     ),
 
     // Rings
@@ -337,7 +337,7 @@ class LearningService {
           'Worn daily as an heirloom blessing or gifted during milestone ceremonies.',
       accentColor: Color(0xFF8C4E2B),
       icon: Icons.adjust_rounded,
-      imagePath: 'assets/images/thanjavur_lakshmi_set.jpg',
+      imagePath: 'assets/images/navaratna_signet_ring.jpg',
     ),
     JewelleryPiece(
       id: 'rajasthani_arsi_ring',
@@ -361,7 +361,7 @@ class LearningService {
           'Worn on the thumb during wedding rituals, sangeet evenings, and ceremonial portraits.',
       accentColor: Color(0xFF9B1B30),
       icon: Icons.adjust_rounded,
-      imagePath: 'assets/images/royal_meenakari_jhumka.jpg',
+      imagePath: 'assets/images/rajasthani_arsi_ring.jpg',
     ),
 
     // Anklets
@@ -387,7 +387,7 @@ class LearningService {
           'Worn daily in silver, at weddings, and during Odissi or folk dance performances.',
       accentColor: Color(0xFF5D6A75),
       icon: Icons.grain_outlined,
-      imagePath: 'assets/images/cuttack_tarakasi_choker.jpg',
+      imagePath: 'assets/images/cuttack_ghungroo_payal.jpg',
     ),
     JewelleryPiece(
       id: 'kutch_tribal_anklet',
@@ -411,7 +411,7 @@ class LearningService {
           'Worn during village weddings, harvest fairs, and folk celebrations.',
       accentColor: Color(0xFF287C82),
       icon: Icons.grain_outlined,
-      imagePath: 'assets/images/kutch_tribal_hansli.jpg',
+      imagePath: 'assets/images/kutch_tribal_anklet.jpg',
     ),
 
     // Waist Belts
@@ -437,7 +437,7 @@ class LearningService {
           'Secured over Kanchipuram silk sarees during weddings and Bharatanatyam recitals.',
       accentColor: Color(0xFFB08427),
       icon: Icons.horizontal_rule_rounded,
-      imagePath: 'assets/images/thanjavur_lakshmi_set.jpg',
+      imagePath: 'assets/images/thanjavur_oddiyanam.jpg',
     ),
     JewelleryPiece(
       id: 'bridal_kundan_kamarbandh',
@@ -461,7 +461,7 @@ class LearningService {
           'Styled over bridal lehengas and sarees during weddings and grand festivals.',
       accentColor: Color(0xFF7A1E2C),
       icon: Icons.horizontal_rule_rounded,
-      imagePath: 'assets/images/jaipur_kundan_haar.jpg',
+      imagePath: 'assets/images/bridal_kundan_kamarbandh.jpg',
     ),
 
     // Head Ornaments
@@ -511,7 +511,7 @@ class LearningService {
           'Draped diagonally on the left side of the head during bridal ceremonies and festive receptions.',
       accentColor: Color(0xFF287C82),
       icon: Icons.auto_awesome_outlined,
-      imagePath: 'assets/images/bikaneri_polki_tikka.jpg',
+      imagePath: 'assets/images/nizami_pearl_passa.jpg',
     ),
 
     // Bridal Jewellery
@@ -537,7 +537,7 @@ class LearningService {
           'Worn throughout North Indian wedding ceremonies, pheras, and ceremonial portraits.',
       accentColor: Color(0xFF6B1D2A),
       icon: Icons.workspace_premium_outlined,
-      imagePath: 'assets/images/jaipur_kundan_haar.jpg',
+      imagePath: 'assets/images/rajasthani_solah_shringar.jpg',
     ),
     JewelleryPiece(
       id: 'muhurtham_temple_suite',
@@ -561,7 +561,7 @@ class LearningService {
           'Paired with silk Kanchipuram sarees for wedding vows, naming ceremonies, and major family milestones.',
       accentColor: Color(0xFFB08427),
       icon: Icons.workspace_premium_outlined,
-      imagePath: 'assets/images/thanjavur_lakshmi_set.jpg',
+      imagePath: 'assets/images/muhurtham_temple_suite.jpg',
     ),
 
     // Kerala (Malabar Heritage)
@@ -587,7 +587,7 @@ class LearningService {
           'Styled over crisp ivory Kasavu sarees for Onam, Vishu, and traditional Kerala weddings.',
       accentColor: Color(0xFF1E7B4F),
       icon: Icons.eco_outlined,
-      imagePath: 'assets/images/royal_meenakari_jhumka.jpg',
+      imagePath: 'assets/images/kerala_palakka_mala.jpg',
     ),
     JewelleryPiece(
       id: 'kerala_kasumala',
@@ -611,7 +611,7 @@ class LearningService {
           'A centerpiece ornament during Kerala bridal ceremonies and auspicious family occasions.',
       accentColor: Color(0xFFB08427),
       icon: Icons.monetization_on_outlined,
-      imagePath: 'assets/images/thanjavur_lakshmi_set.jpg',
+      imagePath: 'assets/images/kerala_kasumala.jpg',
     ),
 
     // Karnataka (Kodava & Mysore Heritage)
@@ -637,7 +637,7 @@ class LearningService {
           'Worn over draped Kodagu sarees during weddings, Puthari harvest festival, and Kailpodh.',
       accentColor: Color(0xFF9B1B30),
       icon: Icons.spa_outlined,
-      imagePath: 'assets/images/thanjavur_lakshmi_set.jpg',
+      imagePath: 'assets/images/coorg_jomale_necklace.jpg',
     ),
     JewelleryPiece(
       id: 'mysore_manga_mala',
@@ -661,7 +661,7 @@ class LearningService {
           'Worn with Mysore silk sarees during Dasara celebrations, engagements, and bridal muhurthams.',
       accentColor: Color(0xFF7A1E2C),
       icon: Icons.workspace_premium_outlined,
-      imagePath: 'assets/images/jaipur_kundan_haar.jpg',
+      imagePath: 'assets/images/mysore_manga_mala.jpg',
     ),
 
     // Andhra Pradesh (Nakshi & Vaddanam Craft)
@@ -687,7 +687,7 @@ class LearningService {
           'Worn in layered stacks during Telugu weddings, Kuchipudi performances, and Ugadi.',
       accentColor: Color(0xFF8C4E2B),
       icon: Icons.temple_hindu_outlined,
-      imagePath: 'assets/images/thanjavur_lakshmi_set.jpg',
+      imagePath: 'assets/images/andhra_nakshi_haram.jpg',
     ),
     JewelleryPiece(
       id: 'andhra_peacock_vaddanam',
@@ -711,7 +711,7 @@ class LearningService {
           'Fastened over Uppada or Dharmavaram silk sarees during the wedding ceremony.',
       accentColor: Color(0xFFB08427),
       icon: Icons.horizontal_rule_rounded,
-      imagePath: 'assets/images/thanjavur_lakshmi_set.jpg',
+      imagePath: 'assets/images/andhra_peacock_vaddanam.jpg',
     ),
 
     // West Bengal (Kolkata Gold Filigree & Bridal)
@@ -737,7 +737,7 @@ class LearningService {
           'Presented during Bengali wedding rituals and worn daily alongside festive gold churs.',
       accentColor: Color(0xFF9B1B30),
       icon: Icons.radio_button_unchecked_rounded,
-      imagePath: 'assets/images/cuttack_tarakasi_choker.jpg',
+      imagePath: 'assets/images/bengal_shankha_pola_set.jpg',
     ),
     JewelleryPiece(
       id: 'kolkata_gold_sitahar',
@@ -761,7 +761,7 @@ class LearningService {
           'Paired with red Banarasi or Baluchari sarees during Bengali weddings and Durga Puja.',
       accentColor: Color(0xFFB08427),
       icon: Icons.diamond_outlined,
-      imagePath: 'assets/images/jaipur_kundan_haar.jpg',
+      imagePath: 'assets/images/kolkata_gold_sitahar.jpg',
     ),
   ];
 
