@@ -23,6 +23,8 @@ class JewelleryPhoto extends StatelessWidget {
       fit: fit,
       width: double.infinity,
       height: double.infinity,
+      semanticLabel: piece.name,
+      gaplessPlayback: true,
       errorBuilder: (context, _, _) {
         return DecoratedBox(
           decoration: BoxDecoration(
