@@ -27,3 +27,9 @@ git_commit_-m_[RSHIFT]'[LSHIFT]Implemented_saved_collection_functionality[RSHIFT
 git_push
 [LSHIFT]Primp[BACKSPACE][BACKSPACE][BACKSPACE]ompt_23_-_[LSHIFT]Interactive_[LSHIFT]Learinun[BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE]ning_activities[RSHIFT]
 [LSHIFT]Create_multiple-choixe_[BACKSPACE][BACKSPACE][BACKSPACE]ce_quizzes,_d[BACKSPACE]identify-the-jewellery_c[BACKSPACE]activities_and_regional_jewellery_questions._[LSHIFT]Display_immediate_feedbacl[BACKSPACE]k,_ci[BACKSPACE]orrect_ansers_[BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE]wers_and_final_scores,[BACKSPACE].[LSHIFT]_[LSHIFT]Store_questions_and_results_locally.git_add_.
+git_commit_-m_[RSHIFT]'[LSHIFT]Implemented_jewellery_comparision_functionality[RSHIFT]'
+git_push
+[LSHIFT]Prompt_24_-_[LSHIFT]Learning_[LSHIFT]Progress[RSHIFT]
+[LSHIFT]Create_a_dashboard_showing_completed_activities,_quiz_scores,_saved_jewl[BACKSPACE]ellry,_recently_viewed_items[BACKSPACE]ci[BACKSPACE]ontinur[BACKSPACE]e_the_procedd[BACKSPACE][BACKSPACE]sscontinue_the_process
+[LSHIFT]Prompt_24_-_[LSHIFT]Learning_[LSHIFT]Progress[RSHIFT]
+[LSHIFT]Create_a_dashboard_showing_completed_actic[BACKSPACE]vities,_quiz_scores,_saved_jewellery,_recently_viewed_items_and_leari[BACKSPACE]ning_static[BACKSPACE]stics._[LSHIFT]store_progress_locallu[BACKSPACE]y_using_[LSHIFT]SQLite_or_[LSHIFT]Shared[LSHIFT]Preg[BACKSPACE]ferences_and_uodate_statictis[BACKSPACE]cs[LEFT][LEFT][LEFT][LEFT][LEFT][LEFT][LEFT][LEFT][LEFT][LEFT][LEFT][LEFT][LEFT][LEFT][LEFT][BACKSPACE]p[RIGHT][RIGHT][RIGHT][RIGHT][RIGHT][RIGHT][RIGHT][RIGHT][RIGHT][RIGHT][RIGHT][RIGHT][RIGHT][RIGHT][RIGHT]_automativ[BACKSPACE]v[BACKSPACE]cally.git_add_.

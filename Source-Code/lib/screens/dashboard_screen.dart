@@ -16,6 +16,7 @@ import '../widgets/orniva_page_container.dart';
 import '../widgets/orniva_section_header.dart';
 import 'category_collection_screen.dart';
 import 'compare_screen.dart';
+import 'learning_progress_screen.dart';
 import 'regional_collection_screen.dart';
 
 class DashboardScreen extends StatefulWidget {
@@ -128,6 +129,21 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       ],
                     ),
                   ),
+                  IconButton.filledTonal(
+                    tooltip: 'Learning progress',
+                    onPressed: () {
+                      Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => LearningProgressScreen(
+                            onOpenExplore: widget.onExploreLearn,
+                            onOpenDesign: widget.onOpenDesign,
+                          ),
+                        ),
+                      );
+                    },
+                    icon: const Icon(Icons.insights_rounded),
+                  ),
+                  const SizedBox(width: AppSpacing.xs),
                   IconButton.filledTonal(
                     tooltip: 'Compare jewellery',
                     onPressed: () {

@@ -9,6 +9,7 @@ import '../widgets/orniva_logo.dart';
 import '../widgets/orniva_page_container.dart';
 import '../widgets/orniva_section_header.dart';
 import 'learning_activities_screen.dart';
+import 'learning_progress_screen.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -58,11 +59,53 @@ class ProfileScreen extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: AppSpacing.xxl),
-              const OrnivaSectionHeader(title: 'Learning Progress'),
+              OrnivaSectionHeader(
+                title: 'Learning Progress',
+                actionLabel: 'View dashboard',
+                onAction: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => const LearningProgressScreen(),
+                    ),
+                  );
+                },
+              ),
               const SizedBox(height: AppSpacing.md),
               OrnivaInfoCard(
+                onTap: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => const LearningProgressScreen(),
+                    ),
+                  );
+                },
                 child: Column(
                   children: [
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            provider.learningStats.rankTitle,
+                            style: textTheme.titleSmall?.copyWith(color: colors.secondary),
+                          ),
+                        ),
+                        Text(
+                          '${provider.learningStats.overallPercent}% complete',
+                          style: textTheme.labelMedium?.copyWith(fontWeight: FontWeight.w700),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: AppSpacing.sm),
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(999),
+                      child: LinearProgressIndicator(
+                        value: provider.learningStats.overallProgress,
+                        minHeight: 7,
+                        color: colors.secondary,
+                        backgroundColor: colors.outlineVariant,
+                      ),
+                    ),
+                    const Divider(height: AppSpacing.xxl),
                     _ProfileStatRow(
                       icon: Icons.verified_outlined,
                       label: 'Crafts completed',

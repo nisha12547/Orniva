@@ -8,6 +8,7 @@ import '../models/jewellery_craft.dart';
 import '../models/jewellery_design.dart';
 import '../models/jewellery_filter.dart';
 import '../models/jewellery_piece.dart';
+import '../models/learning_stats.dart';
 import '../models/quiz_question.dart';
 import '../services/design_service.dart';
 import '../services/learning_service.dart';
@@ -57,6 +58,54 @@ class OrnivaProvider extends ChangeNotifier {
 
   List<QuizQuestion> questionsForMode(QuizMode mode) =>
       _quizQuestions.where((q) => q.mode == mode.id).toList();
+
+  LearningStats get learningStats {
+    final totalCrafts = crafts.length;
+    final completedCrafts = _completedModules.length;
+    final totalQuizModes = QuizMode.values.length;
+    final completedQuizModes =
+        QuizMode.values.where((m) => _quizScores.containsKey(m.id)).length;
+
+    var totalBest = 0;
+    var totalPossibleBest = 0;
+    for (final mode in QuizMode.values) {
+      if (_quizScores.containsKey(mode.id)) {
+        totalBest += _quizScores[mode.id] ?? 0;
+        totalPossibleBest += questionsForMode(mode).length;
+      }
+    }
+
+    var attemptScoreSum = 0;
+    var attemptTotalSum = 0;
+    for (final record in _quizResults) {
+      attemptScoreSum += record.score;
+      attemptTotalSum += record.total;
+    }
+
+    final accuracyPercent = attemptTotalSum > 0
+        ? ((attemptScoreSum / attemptTotalSum) * 100).round()
+        : (totalPossibleBest > 0
+            ? ((totalBest / totalPossibleBest) * 100).round()
+            : 0);
+
+    final savedJewelleryCount = _bookmarks
+        .where((id) => findPieceById(id) != null)
+        .length;
+
+    return LearningStats(
+      totalCrafts: totalCrafts,
+      completedCrafts: completedCrafts,
+      totalQuizModes: totalQuizModes,
+      completedQuizModes: completedQuizModes,
+      totalQuizAttempts: _quizResults.length,
+      totalBestScore: totalBest,
+      totalPossibleBestScore: totalPossibleBest,
+      totalAccuracyPercent: accuracyPercent,
+      savedJewelleryCount: savedJewelleryCount,
+      savedDesignsCount: _designs.length,
+      recentlyViewedCount: recentlyViewedPieces.length,
+    );
+  }
 
   JewelleryPiece? findPieceById(String id) {
     for (final piece in _catalogPieces) {
