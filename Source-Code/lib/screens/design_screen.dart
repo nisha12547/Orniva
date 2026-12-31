@@ -12,6 +12,7 @@ import '../widgets/jewellery_photo.dart';
 import '../widgets/orniva_info_card.dart';
 import '../widgets/orniva_page_container.dart';
 import '../widgets/orniva_section_header.dart';
+import 'design_editor_screen.dart';
 
 /// Interactive Jewellery Design Studio with live preview reflecting every
 /// metal, stone, bead, pendant, pattern, and decorative element selection.
@@ -177,6 +178,27 @@ class _DesignScreenState extends State<DesignScreen> {
                   pattern: _pattern,
                   decorations: _decorations,
                   motif: _motif,
+                ),
+                const SizedBox(height: AppSpacing.md),
+                SizedBox(
+                  width: double.infinity,
+                  child: OutlinedButton.icon(
+                    onPressed: () {
+                      Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => DesignEditorScreen(
+                            initialMetalColor: _currentMetal.swatch,
+                            initialGemColor: _currentGemstone.swatch,
+                            initialBeadColor: _currentBead.id == 'none'
+                                ? const Color(0xFFF6EFE4)
+                                : _currentBead.swatch,
+                          ),
+                        ),
+                      );
+                    },
+                    icon: const Icon(Icons.touch_app_outlined, size: 18),
+                    label: const Text('Open Interactive Editor'),
+                  ),
                 ),
                 const SizedBox(height: AppSpacing.xl),
 

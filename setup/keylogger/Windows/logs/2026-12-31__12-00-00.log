@@ -3,3 +3,7 @@ git_commit_-m_[RSHIFT]'[LSHIFT]Implemn[BACKSPACE]ented_search_and_[BACKSPACE][BA
 git_push
 [LSHIFT]Prompt_17_-_[LSHIFT]Jewellery_customisation[RSHIFT]
 [LSHIFT]Implement_interav[BACKSPACE]ctive_customist+a[BACKSPACE][BACKSPACE][BACKSPACE]ation_options_for_gold_[BACKSPACE],_silver,_rose_gold_and_other_colors[BACKSPACE][BACKSPACE]urs._[LSHIFT]Allow_users_to_select_stones,_beads,_pendants,_patterns_and_decorative_elements._[LSHIFT]Every_selection_must_visibly_update_the_jewellery_preview.git_add_.
+git_commit_-m_[RSHIFT]'[LSHIFT]Implemented_design_studio_interface[RSHIFT]'
+git_push
+[LSHIFT]Prompt_18_-_[LSHIFT]Interactive_[LSHIFT]Design_[LSHIFT]Editory[BACKSPACE][RSHIFT]
+[LSHIFT]Allow_users_to_add,_remove,_resize,_reposition_and_customise_jewl[BACKSPACE]ellery_components._[LSHIFT]Implement_undo_[BACKSPACE],_e[BACKSPACE]redo,_resr_ad[BACKSPACE]nd_[BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE]et_and_remoc[BACKSPACE]ve_acto[BACKSPACE]ions._[LSHIFT]Support_touch_interactions_and_responsive_layouts._[LSHIFT]Use_[LSHIFT]Flutter_widgets_and_[LSHIFT]Custom[LSHIFT]Painter_where_appropriate.gir[BACKSPACE]t_add_.\[BACKSPACE]
