@@ -8,6 +8,7 @@ import '../widgets/orniva_info_card.dart';
 import '../widgets/orniva_logo.dart';
 import '../widgets/orniva_page_container.dart';
 import '../widgets/orniva_section_header.dart';
+import 'learning_activities_screen.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -85,6 +86,35 @@ class ProfileScreen extends StatelessWidget {
                       label: 'Best quiz points',
                       value: '$bestScoreTotal',
                     ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: AppSpacing.md),
+              OrnivaInfoCard(
+                onTap: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => const LearningActivitiesScreen(),
+                    ),
+                  );
+                },
+                child: Row(
+                  children: [
+                    Icon(Icons.quiz_outlined, color: colors.secondary),
+                    const SizedBox(width: AppSpacing.md),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text('Learning Activities', style: textTheme.titleMedium),
+                          Text(
+                            'Multiple-choice, Identify the Jewellery & Regional quizzes',
+                            style: textTheme.bodySmall,
+                          ),
+                        ],
+                      ),
+                    ),
+                    const Icon(Icons.chevron_right_rounded),
                   ],
                 ),
               ),

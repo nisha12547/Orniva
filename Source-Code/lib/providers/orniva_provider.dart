@@ -8,6 +8,7 @@ import '../models/jewellery_craft.dart';
 import '../models/jewellery_design.dart';
 import '../models/jewellery_filter.dart';
 import '../models/jewellery_piece.dart';
+import '../models/quiz_question.dart';
 import '../services/design_service.dart';
 import '../services/learning_service.dart';
 
@@ -28,6 +29,8 @@ class OrnivaProvider extends ChangeNotifier {
   bool _sqliteActive = false;
   ThemeMode _themeMode = ThemeMode.system;
   List<JewelleryPiece> _catalogPieces = LearningService.featuredPieces;
+  List<QuizQuestion> _quizQuestions = LearningService.quizQuestions;
+  List<QuizResultRecord> _quizResults = [];
   List<JewelleryDesign> _designs = [];
   Set<String> _bookmarks = {};
   Set<String> _completedModules = {};
@@ -49,7 +52,11 @@ class OrnivaProvider extends ChangeNotifier {
   Set<String> get bookmarks => Set.unmodifiable(_bookmarks);
   Set<String> get completedModules => Set.unmodifiable(_completedModules);
   Map<String, int> get quizScores => Map.unmodifiable(_quizScores);
+  List<QuizResultRecord> get quizResults => List.unmodifiable(_quizResults);
   List<String> get recentlyViewedIds => List.unmodifiable(_recentlyViewedIds);
+
+  List<QuizQuestion> questionsForMode(QuizMode mode) =>
+      _quizQuestions.where((q) => q.mode == mode.id).toList();
 
   JewelleryPiece? findPieceById(String id) {
     for (final piece in _catalogPieces) {
@@ -98,6 +105,11 @@ class OrnivaProvider extends ChangeNotifier {
           _catalogPieces = dbItems;
           _sqliteActive = true;
         }
+        final dbQuestions = await _sqliteDatabase!.getQuizQuestions();
+        if (dbQuestions.isNotEmpty) {
+          _quizQuestions = dbQuestions;
+        }
+        _quizResults = await _sqliteDatabase!.getQuizResults();
       } catch (_) {
         // Gracefully fall back to bundled seed list in environments without SQLite bindings.
         _catalogPieces = LearningService.featuredPieces;
@@ -249,12 +261,23 @@ class OrnivaProvider extends ChangeNotifier {
     await _designService.saveRecentlyViewed(_recentlyViewedIds);
   }
 
-  Future<void> recordQuizScore(String quizId, int score) async {
+  Future<void> recordQuizScore(String quizId, int score, {int total = 1}) async {
+    final record = QuizResultRecord(
+      id: 'qr_${DateTime.now().microsecondsSinceEpoch}',
+      mode: quizId,
+      score: score,
+      total: total,
+      completedAt: DateTime.now(),
+    );
+    _quizResults = [record, ..._quizResults];
     final previous = _quizScores[quizId] ?? 0;
     if (score >= previous) {
       _quizScores[quizId] = score;
-      notifyListeners();
-      await _designService.saveQuizScores(_quizScores);
+    }
+    notifyListeners();
+    await _designService.saveQuizScores(_quizScores);
+    if (_sqliteActive && _sqliteDatabase != null) {
+      await _sqliteDatabase!.saveQuizResult(record);
     }
   }
 

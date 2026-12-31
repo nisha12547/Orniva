@@ -14,6 +14,7 @@ import '../widgets/orniva_section_header.dart';
 import 'category_collection_screen.dart';
 import 'compare_screen.dart';
 import 'jewellery_detail_screen.dart';
+import 'learning_activities_screen.dart';
 
 /// Explore screen with local search, multi-facet filters, sorting, clear-all,
 /// empty-result guidance, and full detail navigation.
@@ -106,6 +107,17 @@ class _LearnScreenState extends State<LearnScreen> {
       appBar: AppBar(
         title: const Text('Explore Heritage'),
         actions: [
+          IconButton(
+            tooltip: 'Learning activities',
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const LearningActivitiesScreen(),
+                ),
+              );
+            },
+            icon: const Icon(Icons.quiz_outlined),
+          ),
           IconButton(
             tooltip: 'Compare jewellery',
             onPressed: () {

@@ -3,6 +3,7 @@ import 'package:sqflite/sqflite.dart';
 
 import '../models/jewellery_design.dart';
 import '../models/jewellery_piece.dart';
+import '../models/quiz_question.dart';
 import '../services/learning_service.dart';
 
 /// Local SQLite database for ORNIVA jewellery knowledge and saved designs.
@@ -14,10 +15,12 @@ class OrnivaSqliteDatabase {
   });
 
   static const String defaultDbName = 'orniva_jewellery.db';
-  static const int schemaVersion = 4;
+  static const int schemaVersion = 5;
   static const String jewelleryTable = 'jewellery_items';
   static const String designsTable = 'saved_designs';
   static const String favouritesTable = 'saved_favourites';
+  static const String quizQuestionsTable = 'quiz_questions';
+  static const String quizResultsTable = 'quiz_results';
 
   final String dbName;
   Database? _database;
@@ -34,6 +37,7 @@ class OrnivaSqliteDatabase {
       onCreate: (db, version) async {
         await createSchema(db);
         await seedCatalog(db, LearningService.featuredPieces);
+        await seedQuizQuestions(db, LearningService.quizQuestions);
       },
       onUpgrade: (db, oldVersion, newVersion) async {
         if (oldVersion < 2) {
@@ -61,6 +65,10 @@ class OrnivaSqliteDatabase {
               saved_at TEXT NOT NULL
             )
           ''');
+        }
+        if (oldVersion < 5) {
+          await createQuizTables(db);
+          await seedQuizQuestions(db, LearningService.quizQuestions);
         }
       },
     );
@@ -117,6 +125,48 @@ class OrnivaSqliteDatabase {
         saved_at TEXT NOT NULL
       )
     ''');
+
+    await createQuizTables(db);
+  }
+
+  static Future<void> createQuizTables(Database db) async {
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS $quizQuestionsTable (
+        id TEXT PRIMARY KEY,
+        mode TEXT NOT NULL,
+        craft_id TEXT NOT NULL,
+        question TEXT NOT NULL,
+        options_json TEXT NOT NULL,
+        correct_index INTEGER NOT NULL,
+        explanation TEXT NOT NULL,
+        image_path TEXT
+      )
+    ''');
+
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS $quizResultsTable (
+        id TEXT PRIMARY KEY,
+        mode TEXT NOT NULL,
+        score INTEGER NOT NULL,
+        total INTEGER NOT NULL,
+        completed_at TEXT NOT NULL
+      )
+    ''');
+  }
+
+  static Future<void> seedQuizQuestions(
+    Database db,
+    List<QuizQuestion> questions,
+  ) async {
+    final batch = db.batch();
+    for (final q in questions) {
+      batch.insert(
+        quizQuestionsTable,
+        q.toSqlMap(),
+        conflictAlgorithm: ConflictAlgorithm.replace,
+      );
+    }
+    await batch.commit(noResult: true);
   }
 
   /// Seeds the structured traditional jewellery catalog inside a transaction.
@@ -265,6 +315,36 @@ class OrnivaSqliteDatabase {
   Future<void> clearFavourites() async {
     final db = await database;
     await db.delete(favouritesTable);
+  }
+
+  Future<List<QuizQuestion>> getQuizQuestions({String? mode}) async {
+    final db = await database;
+    final rows = mode == null
+        ? await db.query(quizQuestionsTable)
+        : await db.query(quizQuestionsTable, where: 'mode = ?', whereArgs: [mode]);
+    return rows.map(QuizQuestion.fromSqlMap).toList();
+  }
+
+  Future<void> saveQuizResult(QuizResultRecord record) async {
+    final db = await database;
+    await db.insert(
+      quizResultsTable,
+      record.toSqlMap(),
+      conflictAlgorithm: ConflictAlgorithm.replace,
+    );
+  }
+
+  Future<List<QuizResultRecord>> getQuizResults({String? mode}) async {
+    final db = await database;
+    final rows = mode == null
+        ? await db.query(quizResultsTable, orderBy: 'completed_at DESC')
+        : await db.query(
+            quizResultsTable,
+            where: 'mode = ?',
+            whereArgs: [mode],
+            orderBy: 'completed_at DESC',
+          );
+    return rows.map(QuizResultRecord.fromSqlMap).toList();
   }
 
   Future<void> close() async {

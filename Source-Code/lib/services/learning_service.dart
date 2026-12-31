@@ -833,8 +833,10 @@ class LearningService {
   ];
 
   static const List<QuizQuestion> quizQuestions = [
+    // Mode 1: Multiple-Choice Heritage Quiz
     QuizQuestion(
-      id: 'q1',
+      id: 'q_mcq_1',
+      mode: 'heritage_mcq',
       craftId: 'kundan',
       question: 'Which material acts as the inner core inside hollow Kundan frames?',
       options: ['Resin', 'Natural Lac', 'Wax', 'Copper wire'],
@@ -842,7 +844,8 @@ class LearningService {
       explanation: 'Paadh fills hollow Kundan frames with natural lac to support gemstone setting.',
     ),
     QuizQuestion(
-      id: 'q2',
+      id: 'q_mcq_2',
+      mode: 'heritage_mcq',
       craftId: 'temple',
       question: 'Temple jewellery is historically associated with which classical art form?',
       options: ['Kathak', 'Bharatanatyam', 'Manipuri', 'Chhau'],
@@ -850,12 +853,130 @@ class LearningService {
       explanation: 'South Indian temple jewellery traditionally adorns deities and Bharatanatyam dancers.',
     ),
     QuizQuestion(
-      id: 'q3',
+      id: 'q_mcq_3',
+      mode: 'heritage_mcq',
       craftId: 'meenakari',
       question: 'What creates the bright colors in traditional Jaipur Meenakari?',
       options: ['Acrylic paint', 'Lacquer dye', 'Fused mineral enamel glass', 'Fabric pigment'],
       correctIndex: 2,
       explanation: 'Powdered mineral oxide enamels are kiln-fired layer by layer onto engraved metal.',
+    ),
+    QuizQuestion(
+      id: 'q_mcq_4',
+      mode: 'heritage_mcq',
+      craftId: 'filigree',
+      question: 'What does "Tarakasi" literally refer to in Odisha silver craftsmanship?',
+      options: ['Stone carving', 'Fine wire work', 'Coin stamping', 'Gold plating'],
+      correctIndex: 1,
+      explanation: 'Tarakasi twists hair-thin 92.5% silver wires into intricate botanical and lotus lacework.',
+    ),
+    QuizQuestion(
+      id: 'q_mcq_5',
+      mode: 'heritage_mcq',
+      craftId: 'kundan',
+      question: 'How many traditional bridal adornments make up "Solah Shringar"?',
+      options: ['Eight', 'Twelve', 'Sixteen', 'Twenty-one'],
+      correctIndex: 2,
+      explanation: 'Solah literally means sixteen, honoring the classic bridal adornment tradition.',
+    ),
+
+    // Mode 2: Identify the Jewellery (genuine local museum photos)
+    QuizQuestion(
+      id: 'q_id_1',
+      mode: 'identify_jewellery',
+      craftId: 'kundan',
+      question: 'Identify this museum necklace featuring uncut stones and pearl drops:',
+      options: ['Cuttack Tarakasi Choker', 'Jaipur Kundan Bridal Haar', 'Kerala Kasumala', 'Coorg Jomale'],
+      correctIndex: 1,
+      imagePath: 'assets/images/jaipur_kundan_haar.jpg',
+      explanation: 'This is a Kundan necklace set with uncut gemstones, pearl drops, and enamel backing.',
+    ),
+    QuizQuestion(
+      id: 'q_id_2',
+      mode: 'identify_jewellery',
+      craftId: 'meenakari',
+      question: 'Which traditional bell-shaped earring style is shown here?',
+      options: ['Jhumka Earrings', 'Arsi Ring', 'Maang Tikka', 'Oddiyanam'],
+      correctIndex: 0,
+      imagePath: 'assets/images/royal_meenakari_jhumka.jpg',
+      explanation: 'These classic gold bell earrings with dangling pearl drops are traditional Jhumkas.',
+    ),
+    QuizQuestion(
+      id: 'q_id_3',
+      mode: 'identify_jewellery',
+      craftId: 'temple',
+      question: 'What type of traditional South Indian ornament is pictured below?',
+      options: ['Hair Comb', 'Waist Belt (Oddiyanam)', 'Ankle Cuff', 'Nose Ring'],
+      correctIndex: 1,
+      imagePath: 'assets/images/thanjavur_oddiyanam.jpg',
+      explanation: 'This ornate gold and ruby waist belt is a traditional Tamil Oddiyanam.',
+    ),
+    QuizQuestion(
+      id: 'q_id_4',
+      mode: 'identify_jewellery',
+      craftId: 'kundan',
+      question: 'Which bridal ornament is worn on the forehead or hair parting?',
+      options: ['Maang Tikka / Head Ornament', 'Payal Anklet', 'Bangle Kada', 'Sitahar'],
+      correctIndex: 0,
+      imagePath: 'assets/images/bikaneri_polki_tikka.jpg',
+      explanation: 'This gold, ruby, and emerald ornament with dangling pearl drops is a classic head ornament.',
+    ),
+    QuizQuestion(
+      id: 'q_id_5',
+      mode: 'identify_jewellery',
+      craftId: 'filigree',
+      question: 'Which heirloom wrist ornament is shown in this photograph?',
+      options: ['Kamarbandh', 'Heritage Kada Bangle', 'Jomale Necklace', 'Chandbali'],
+      correctIndex: 1,
+      imagePath: 'assets/images/jaipur_meenakari_kada.jpg',
+      explanation: 'This sculpted 19th-century gold Kada with sapphires is a classic Indian bangle.',
+    ),
+
+    // Mode 3: Regional Jewellery Questions
+    QuizQuestion(
+      id: 'q_reg_1',
+      mode: 'regional_quiz',
+      craftId: 'temple',
+      question: 'The lush green leaf-shaped Palakka Mala belongs to which Indian state?',
+      options: ['Rajasthan', 'Kerala', 'Odisha', 'Gujarat'],
+      correctIndex: 1,
+      explanation: 'Malabar Palakka Malas are iconic Kerala heirlooms worn with ivory Kasavu sarees.',
+    ),
+    QuizQuestion(
+      id: 'q_reg_2',
+      mode: 'regional_quiz',
+      craftId: 'temple',
+      question: 'Which region is famed for the Kodava Jomale bead necklace?',
+      options: ['West Bengal', 'Karnataka', 'Tamil Nadu', 'Assam'],
+      correctIndex: 1,
+      explanation: 'The Jomale necklace is crafted by hereditary artisans in Kodagu (Coorg), Karnataka.',
+    ),
+    QuizQuestion(
+      id: 'q_reg_3',
+      mode: 'regional_quiz',
+      craftId: 'temple',
+      question: 'High-relief Nakshi Mango Harams and Peacock Vaddanams originate from:',
+      options: ['Andhra Pradesh', 'Punjab', 'Himachal Pradesh', 'Goa'],
+      correctIndex: 0,
+      explanation: 'Andhra Pradesh goldsmiths perfected deep-relief Nakshi sculpting during the Vijayanagara era.',
+    ),
+    QuizQuestion(
+      id: 'q_reg_4',
+      mode: 'regional_quiz',
+      craftId: 'filigree',
+      question: 'Where is the GI-tagged silver filigree craft Tarakasi produced?',
+      options: ['Jaipur, Rajasthan', 'Cuttack, Odisha', 'Mysuru, Karnataka', 'Thrissur, Kerala'],
+      correctIndex: 1,
+      explanation: 'Cuttack in Odisha is India’s historic hub for delicate Tarakasi silver filigree.',
+    ),
+    QuizQuestion(
+      id: 'q_reg_5',
+      mode: 'regional_quiz',
+      craftId: 'filigree',
+      question: 'Which state celebrates the bridal Shankha-Pola conch and coral bangle trio?',
+      options: ['Gujarat', 'West Bengal', 'Tamil Nadu', 'Rajasthan'],
+      correctIndex: 1,
+      explanation: 'Shankha (white conch) and Pola (red coral) bangles paired with gold churs are iconic in West Bengal.',
     ),
   ];
 
@@ -924,5 +1045,8 @@ class LearningService {
     }).toList();
   }
 
-  List<QuizQuestion> getQuizQuestions() => quizQuestions;
+  List<QuizQuestion> getQuizQuestions({String? mode}) {
+    if (mode == null) return quizQuestions;
+    return quizQuestions.where((q) => q.mode == mode).toList();
+  }
 }
