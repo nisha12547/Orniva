@@ -47,16 +47,6 @@ ORNIVA is an offline-first traditional Indian jewellery learning and interactive
 
 ---
 
-## Screenshots
-
-<!-- Replace or add ORNIVA screenshots saved inside assets/screenshots/ -->
-
-| App Shell | Explore / Details | Design Studio |
-| :---: | :---: | :---: |
-| ![App Shell](assets/screenshots/01-app-shell.png) | `<!-- assets/screenshots/02-explore.png -->` | `<!-- assets/screenshots/03-design-studio.png -->` |
-
----
-
 ## App Icon
 
 ORNIVA uses a custom square launcher icon stored at `assets/icon.png` (`512×512`) and generated across all Android `mipmap-*/ic_launcher.png` densities.
