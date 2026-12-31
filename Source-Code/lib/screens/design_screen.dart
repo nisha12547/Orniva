@@ -13,8 +13,8 @@ import '../widgets/orniva_info_card.dart';
 import '../widgets/orniva_page_container.dart';
 import '../widgets/orniva_section_header.dart';
 
-/// Interactive Jewellery Design Studio with type selector, ready-made base
-/// designs, live velvet preview canvas, customization controls, and local saving.
+/// Interactive Jewellery Design Studio with live preview reflecting every
+/// metal, stone, bead, pendant, pattern, and decorative element selection.
 class DesignScreen extends StatefulWidget {
   const DesignScreen({super.key});
 
@@ -31,6 +31,10 @@ class _DesignScreenState extends State<DesignScreen> {
   String _craftStyle = JewelleryOptions.craftStyles.first;
   String _metalId = JewelleryOptions.metals.first.id;
   String _gemstoneId = JewelleryOptions.gemstones.first.id;
+  String _beadId = JewelleryOptions.beads.first.id;
+  String _pendant = JewelleryOptions.pendants.first;
+  String _pattern = JewelleryOptions.patterns.first;
+  Set<String> _decorations = {'Sparkles'};
   String _motif = JewelleryOptions.motifs.first;
   String? _selectedTemplateId;
 
@@ -51,6 +55,11 @@ class _DesignScreenState extends State<DesignScreen> {
         orElse: () => JewelleryOptions.gemstones.first,
       );
 
+  JewelleryOption get _currentBead => JewelleryOptions.beads.firstWhere(
+        (b) => b.id == _beadId,
+        orElse: () => JewelleryOptions.beads.first,
+      );
+
   void _applyTemplate(DesignBaseTemplate template) {
     setState(() {
       _selectedTemplateId = template.id;
@@ -58,6 +67,10 @@ class _DesignScreenState extends State<DesignScreen> {
       _craftStyle = template.craftStyle;
       _metalId = template.metalId;
       _gemstoneId = template.gemstoneId;
+      _beadId = template.beadId;
+      _pendant = template.pendant;
+      _pattern = template.pattern;
+      _decorations = Set<String>.from(template.decorations);
       _motif = template.motif;
       _nameController.text = template.title;
     });
@@ -77,12 +90,30 @@ class _DesignScreenState extends State<DesignScreen> {
       _craftStyle = JewelleryOptions.craftStyles.first;
       _metalId = JewelleryOptions.metals.first.id;
       _gemstoneId = JewelleryOptions.gemstones.first.id;
+      _beadId = JewelleryOptions.beads.first.id;
+      _pendant = JewelleryOptions.pendants.first;
+      _pattern = JewelleryOptions.patterns.first;
+      _decorations = {'Sparkles'};
       _motif = JewelleryOptions.motifs.first;
+    });
+  }
+
+  void _toggleDecoration(String element) {
+    setState(() {
+      final updated = Set<String>.from(_decorations);
+      if (!updated.add(element)) {
+        updated.remove(element);
+      }
+      _decorations = updated;
     });
   }
 
   Future<void> _saveDesign(OrnivaProvider provider) async {
     if (!(_formKey.currentState?.validate() ?? false)) return;
+
+    final specSummary =
+        'Beads: ${_currentBead.label}, Pendant: $_pendant, Pattern: $_pattern, Decor: ${_decorations.isEmpty ? "None" : _decorations.join(", ")}';
+    final userNotes = _notesController.text.trim();
 
     final design = JewelleryDesign(
       id: 'design_${DateTime.now().microsecondsSinceEpoch}',
@@ -92,7 +123,7 @@ class _DesignScreenState extends State<DesignScreen> {
       metalId: _metalId,
       gemstoneId: _gemstoneId,
       motif: _motif,
-      notes: _notesController.text.trim(),
+      notes: userNotes.isEmpty ? specSummary : '$userNotes\n$specSummary',
       createdAt: DateTime.now(),
     );
 
@@ -141,6 +172,10 @@ class _DesignScreenState extends State<DesignScreen> {
                   craftStyle: _craftStyle,
                   metal: _currentMetal,
                   gemstone: _currentGemstone,
+                  bead: _currentBead,
+                  pendant: _pendant,
+                  pattern: _pattern,
+                  decorations: _decorations,
                   motif: _motif,
                 ),
                 const SizedBox(height: AppSpacing.xl),
@@ -246,9 +281,7 @@ class _DesignScreenState extends State<DesignScreen> {
                                           template.title,
                                           maxLines: 1,
                                           overflow: TextOverflow.ellipsis,
-                                          style: textTheme.labelLarge?.copyWith(
-                                            fontSize: 12.5,
-                                          ),
+                                          style: textTheme.labelLarge?.copyWith(fontSize: 12.5),
                                         ),
                                         Text(
                                           template.subtitle,
@@ -272,14 +305,14 @@ class _DesignScreenState extends State<DesignScreen> {
                 ),
                 const SizedBox(height: AppSpacing.xl),
 
-                // 4. Customization Options
-                const OrnivaSectionHeader(title: 'Customize Materials & Craft'),
+                // 4. Interactive Customisation Options
+                const OrnivaSectionHeader(title: 'Customise Your Jewellery'),
                 const SizedBox(height: AppSpacing.sm),
                 OrnivaInfoCard(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Metal Finish', style: textTheme.titleSmall),
+                      Text('Metal & Colour', style: textTheme.titleSmall),
                       const SizedBox(height: AppSpacing.sm),
                       Wrap(
                         spacing: AppSpacing.sm,
@@ -287,17 +320,14 @@ class _DesignScreenState extends State<DesignScreen> {
                         children: JewelleryOptions.metals.map((metal) {
                           return ChoiceChip(
                             selected: _metalId == metal.id,
-                            avatar: CircleAvatar(
-                              radius: 8,
-                              backgroundColor: metal.swatch,
-                            ),
+                            avatar: CircleAvatar(radius: 8, backgroundColor: metal.swatch),
                             label: Text(metal.label),
                             onSelected: (_) => setState(() => _metalId = metal.id),
                           );
                         }).toList(),
                       ),
                       const SizedBox(height: AppSpacing.lg),
-                      Text('Gemstone Accent', style: textTheme.titleSmall),
+                      Text('Stones', style: textTheme.titleSmall),
                       const SizedBox(height: AppSpacing.sm),
                       Wrap(
                         spacing: AppSpacing.sm,
@@ -305,12 +335,66 @@ class _DesignScreenState extends State<DesignScreen> {
                         children: JewelleryOptions.gemstones.map((gem) {
                           return ChoiceChip(
                             selected: _gemstoneId == gem.id,
-                            avatar: CircleAvatar(
-                              radius: 8,
-                              backgroundColor: gem.swatch,
-                            ),
+                            avatar: CircleAvatar(radius: 8, backgroundColor: gem.swatch),
                             label: Text(gem.label),
                             onSelected: (_) => setState(() => _gemstoneId = gem.id),
+                          );
+                        }).toList(),
+                      ),
+                      const SizedBox(height: AppSpacing.lg),
+                      Text('Beads', style: textTheme.titleSmall),
+                      const SizedBox(height: AppSpacing.sm),
+                      Wrap(
+                        spacing: AppSpacing.sm,
+                        runSpacing: AppSpacing.sm,
+                        children: JewelleryOptions.beads.map((bead) {
+                          return ChoiceChip(
+                            selected: _beadId == bead.id,
+                            avatar: CircleAvatar(radius: 8, backgroundColor: bead.swatch),
+                            label: Text(bead.label),
+                            onSelected: (_) => setState(() => _beadId = bead.id),
+                          );
+                        }).toList(),
+                      ),
+                      const SizedBox(height: AppSpacing.lg),
+                      Text('Pendants', style: textTheme.titleSmall),
+                      const SizedBox(height: AppSpacing.sm),
+                      Wrap(
+                        spacing: AppSpacing.sm,
+                        runSpacing: AppSpacing.sm,
+                        children: JewelleryOptions.pendants.map((pendant) {
+                          return ChoiceChip(
+                            selected: _pendant == pendant,
+                            label: Text(pendant),
+                            onSelected: (_) => setState(() => _pendant = pendant),
+                          );
+                        }).toList(),
+                      ),
+                      const SizedBox(height: AppSpacing.lg),
+                      Text('Patterns', style: textTheme.titleSmall),
+                      const SizedBox(height: AppSpacing.sm),
+                      Wrap(
+                        spacing: AppSpacing.sm,
+                        runSpacing: AppSpacing.sm,
+                        children: JewelleryOptions.patterns.map((pattern) {
+                          return ChoiceChip(
+                            selected: _pattern == pattern,
+                            label: Text(pattern),
+                            onSelected: (_) => setState(() => _pattern = pattern),
+                          );
+                        }).toList(),
+                      ),
+                      const SizedBox(height: AppSpacing.lg),
+                      Text('Decorative Elements', style: textTheme.titleSmall),
+                      const SizedBox(height: AppSpacing.sm),
+                      Wrap(
+                        spacing: AppSpacing.sm,
+                        runSpacing: AppSpacing.sm,
+                        children: JewelleryOptions.decorativeElements.map((element) {
+                          return FilterChip(
+                            selected: _decorations.contains(element),
+                            label: Text(element),
+                            onSelected: (_) => _toggleDecoration(element),
                           );
                         }).toList(),
                       ),
