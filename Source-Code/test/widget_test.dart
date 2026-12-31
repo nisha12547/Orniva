@@ -24,18 +24,55 @@ void main() {
     expect(find.byType(OrnivaLogo), findsOneWidget);
     expect(find.text('ORNIVA'), findsOneWidget);
 
-    // Advance past splash animation and auto-transition duration
     await tester.pump(const Duration(milliseconds: 2300));
     await tester.pumpAndSettle();
 
     expect(find.byType(OnboardingScreen), findsOneWidget);
-    expect(find.text('Discover Timeless Crafts'), findsOneWidget);
+    expect(find.text('Traditional Jewellery Exploration'), findsOneWidget);
 
-    // Skipping onboarding transitions smoothly to the main 5-tab shell
     await tester.tap(find.text('Skip'));
     await tester.pumpAndSettle();
 
     expect(find.byType(OrnivaBottomNav), findsOneWidget);
+  });
+
+  testWidgets('Onboarding Next, Back, and Get started navigate all 3 screens', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    tester.view.physicalSize = const Size(360, 780);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(const OrnivaApp());
+    await tester.pump(const Duration(milliseconds: 2300));
+    await tester.pumpAndSettle();
+
+    // Screen 1: Exploration
+    expect(find.text('Traditional Jewellery Exploration'), findsOneWidget);
+    expect(find.text('Skip'), findsOneWidget);
+    expect(find.text('Next'), findsOneWidget);
+
+    // Move to Screen 2: Learning
+    await tester.tap(find.text('Next'));
+    await tester.pumpAndSettle();
+    expect(find.text('Jewellery Learning Modules'), findsOneWidget);
+    expect(find.text('Back'), findsOneWidget);
+    expect(find.text('Skip'), findsOneWidget);
+    expect(find.text('Next'), findsOneWidget);
+
+    // Move to Screen 3: Personal Designing
+    await tester.tap(find.text('Next'));
+    await tester.pumpAndSettle();
+    expect(find.text('Personal Jewellery Designing'), findsOneWidget);
+    expect(find.text('Get started'), findsOneWidget);
+    expect(find.text('Skip'), findsNothing);
+    expect(tester.takeException(), isNull);
+
+    // Complete onboarding -> main 5-tab ORNIVA shell
+    await tester.tap(find.text('Get started'));
+    await tester.pumpAndSettle();
+    expect(find.byType(OrnivaBottomNav), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('ORNIVA renders 5-section bottom navigation bar', (tester) async {
@@ -91,7 +128,6 @@ void main() {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
 
-    // Narrow Android phone viewport
     tester.view.physicalSize = const Size(360, 780);
     await tester.pumpWidget(const OrnivaApp(showSplash: false));
     await tester.pumpAndSettle();
@@ -99,7 +135,6 @@ void main() {
     expect(find.byType(NavigationRail), findsNothing);
     expect(tester.takeException(), isNull);
 
-    // Wide Android tablet/foldable viewport
     tester.view.physicalSize = const Size(840, 900);
     await tester.pumpAndSettle();
     expect(find.byType(OrnivaBottomNav), findsOneWidget);

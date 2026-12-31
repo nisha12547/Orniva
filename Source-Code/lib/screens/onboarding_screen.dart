@@ -1,25 +1,30 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../constants/app_colors.dart';
 import '../constants/app_constants.dart';
 import '../constants/app_spacing.dart';
+import '../widgets/onboarding_artwork.dart';
 import '../widgets/orniva_logo.dart';
 import '../widgets/orniva_page_container.dart';
 
 class _OnboardingSlide {
   const _OnboardingSlide({
-    required this.icon,
+    required this.artwork,
+    required this.stepLabel,
     required this.eyebrow,
     required this.title,
     required this.description,
+    required this.highlights,
   });
 
-  final IconData icon;
+  final OnboardingArtworkType artwork;
+  final String stepLabel;
   final String eyebrow;
   final String title;
   final String description;
+  final List<String> highlights;
 }
 
+/// Three-screen onboarding flow explaining exploration, learning, and design.
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({
     super.key,
@@ -38,25 +43,31 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   static const List<_OnboardingSlide> _slides = [
     _OnboardingSlide(
-      icon: Icons.explore_outlined,
-      eyebrow: 'LEARN HERITAGE',
-      title: 'Discover Timeless Crafts',
+      artwork: OnboardingArtworkType.explore,
+      stepLabel: '1 of 3',
+      eyebrow: 'EXPLORE HERITAGE',
+      title: 'Traditional Jewellery Exploration',
       description:
-          'Explore the history, techniques, and signature pieces behind Kundan, Temple, Meenakari, and Tarakasi traditions.',
+          'Browse regional Indian jewellery traditions — from Jaipur Kundan and Meenakari to South Indian Temple jewellery and Odisha Tarakasi filigree.',
+      highlights: ['Regional Origins', 'Signature Pieces', 'Historic Eras'],
     ),
     _OnboardingSlide(
-      icon: Icons.auto_awesome_outlined,
+      artwork: OnboardingArtworkType.learn,
+      stepLabel: '2 of 3',
+      eyebrow: 'GUIDED LEARNING',
+      title: 'Jewellery Learning Modules',
+      description:
+          'Study authentic materials, artisan techniques, and setting steps through structured guides, bookmarks, and quick offline knowledge quizzes.',
+      highlights: ['Craft Techniques', 'Material Guides', 'Progress Quizzes'],
+    ),
+    _OnboardingSlide(
+      artwork: OnboardingArtworkType.design,
+      stepLabel: '3 of 3',
       eyebrow: 'DESIGN STUDIO',
-      title: 'Craft Your Own Concepts',
+      title: 'Personal Jewellery Designing',
       description:
-          'Combine traditional metals, gemstones, craft styles, and motifs to compose original heritage jewellery ideas.',
-    ),
-    _OnboardingSlide(
-      icon: Icons.offline_pin_outlined,
-      eyebrow: 'SAVED OFFLINE',
-      title: 'Keep Your Collection Private',
-      description:
-          'Bookmark crafts, track learning progress, and save every custom design securely on your device without a server.',
+          'Compose your own traditional jewellery concepts by combining metals, gemstones, craft styles, and motifs — saved privately on your device.',
+      highlights: ['Custom Combinations', 'Motif Selection', 'Offline Collection'],
     ),
   ];
 
@@ -77,17 +88,27 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     }
   }
 
+  void _previousPage() {
+    if (_currentPage > 0) {
+      _pageController.previousPage(
+        duration: const Duration(milliseconds: 280),
+        curve: Curves.easeOutCubic,
+      );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
     final isDark = Theme.of(context).brightness == Brightness.dark;
+    final isFirstPage = _currentPage == 0;
     final isLastPage = _currentPage == _slides.length - 1;
 
     return Scaffold(
       body: SafeArea(
         child: OrnivaPageContainer(
-          maxWidth: 560,
+          maxWidth: 580,
           child: Column(
             children: [
               Padding(
@@ -101,10 +122,18 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       style: textTheme.titleLarge?.copyWith(letterSpacing: 2.2),
                     ),
                     const Spacer(),
-                    TextButton(
-                      onPressed: widget.onFinished,
-                      child: const Text('Skip'),
-                    ),
+                    if (!isLastPage)
+                      TextButton(
+                        onPressed: widget.onFinished,
+                        child: const Text('Skip'),
+                      )
+                    else
+                      Text(
+                        _slides[_currentPage].stepLabel,
+                        style: textTheme.labelMedium?.copyWith(
+                          color: colors.onSurfaceVariant,
+                        ),
+                      ),
                   ],
                 ),
               ),
@@ -117,49 +146,31 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     final slide = _slides[index];
                     return Center(
                       child: SingleChildScrollView(
-                        padding: const EdgeInsets.symmetric(vertical: AppSpacing.xl),
+                        padding: const EdgeInsets.symmetric(vertical: AppSpacing.lg),
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
                           children: [
+                            OnboardingArtwork(type: slide.artwork),
+                            const SizedBox(height: AppSpacing.xxl),
                             Container(
-                              width: 148,
-                              height: 148,
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: AppSpacing.md,
+                                vertical: AppSpacing.xs,
+                              ),
                               decoration: BoxDecoration(
-                                shape: BoxShape.circle,
-                                gradient: LinearGradient(
-                                  colors: isDark
-                                      ? const [
-                                          AppColors.maroonDarkContainer,
-                                          AppColors.goldDarkContainer,
-                                        ]
-                                      : const [
-                                          AppColors.maroonSoft,
-                                          AppColors.goldSoft,
-                                        ],
-                                  begin: Alignment.topLeft,
-                                  end: Alignment.bottomRight,
-                                ),
-                                border: Border.all(
-                                  color: colors.secondary.withValues(alpha: 0.55),
-                                  width: 2,
+                                color: colors.secondaryContainer,
+                                borderRadius: BorderRadius.circular(999),
+                              ),
+                              child: Text(
+                                '${slide.eyebrow}  •  ${slide.stepLabel}',
+                                style: textTheme.labelSmall?.copyWith(
+                                  color: colors.onSecondaryContainer,
+                                  fontWeight: FontWeight.w700,
+                                  letterSpacing: 1.2,
                                 ),
                               ),
-                              child: Icon(
-                                slide.icon,
-                                size: 62,
-                                color: colors.primary,
-                              ),
                             ),
-                            const SizedBox(height: AppSpacing.xxxl),
-                            Text(
-                              slide.eyebrow,
-                              style: textTheme.labelMedium?.copyWith(
-                                color: colors.secondary,
-                                fontWeight: FontWeight.w700,
-                                letterSpacing: 1.8,
-                              ),
-                            ),
-                            const SizedBox(height: AppSpacing.sm),
+                            const SizedBox(height: AppSpacing.md),
                             Text(
                               slide.title,
                               textAlign: TextAlign.center,
@@ -167,7 +178,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                             ),
                             const SizedBox(height: AppSpacing.md),
                             ConstrainedBox(
-                              constraints: const BoxConstraints(maxWidth: 400),
+                              constraints: const BoxConstraints(maxWidth: 420),
                               child: Text(
                                 slide.description,
                                 textAlign: TextAlign.center,
@@ -175,6 +186,24 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                   color: colors.onSurfaceVariant,
                                 ),
                               ),
+                            ),
+                            const SizedBox(height: AppSpacing.xl),
+                            Wrap(
+                              spacing: AppSpacing.sm,
+                              runSpacing: AppSpacing.sm,
+                              alignment: WrapAlignment.center,
+                              children: slide.highlights
+                                  .map(
+                                    (label) => Chip(
+                                      avatar: Icon(
+                                        Icons.diamond_outlined,
+                                        size: 14,
+                                        color: colors.secondary,
+                                      ),
+                                      label: Text(label),
+                                    ),
+                                  )
+                                  .toList(),
                             ),
                           ],
                         ),
@@ -184,7 +213,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 ),
               ),
               Padding(
-                padding: const EdgeInsets.only(bottom: AppSpacing.xxl),
+                padding: const EdgeInsets.only(
+                  top: AppSpacing.sm,
+                  bottom: AppSpacing.xxl,
+                ),
                 child: Column(
                   children: [
                     Row(
@@ -196,12 +228,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           return AnimatedContainer(
                             duration: const Duration(milliseconds: 220),
                             margin: const EdgeInsets.symmetric(horizontal: 4),
-                            width: active ? 24 : 8,
+                            width: active ? 26 : 8,
                             height: 8,
                             decoration: BoxDecoration(
-                              color: active
-                                  ? colors.primary
-                                  : colors.outline,
+                              color: active ? colors.primary : colors.outline,
                               borderRadius: BorderRadius.circular(999),
                             ),
                           );
@@ -209,18 +239,29 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       ),
                     ),
                     const SizedBox(height: AppSpacing.xl),
-                    SizedBox(
-                      width: double.infinity,
-                      child: FilledButton.icon(
-                        onPressed: _nextPage,
-                        icon: Icon(
-                          isLastPage
-                              ? Icons.diamond_outlined
-                              : Icons.arrow_forward_rounded,
-                          size: 18,
+                    Row(
+                      children: [
+                        if (!isFirstPage) ...[
+                          OutlinedButton.icon(
+                            onPressed: _previousPage,
+                            icon: const Icon(Icons.arrow_back_rounded, size: 18),
+                            label: const Text('Back'),
+                          ),
+                          const SizedBox(width: AppSpacing.md),
+                        ],
+                        Expanded(
+                          child: FilledButton.icon(
+                            onPressed: _nextPage,
+                            icon: Icon(
+                              isLastPage
+                                  ? Icons.diamond_outlined
+                                  : Icons.arrow_forward_rounded,
+                              size: 18,
+                            ),
+                            label: Text(isLastPage ? 'Get started' : 'Next'),
+                          ),
                         ),
-                        label: Text(isLastPage ? 'Get Started' : 'Continue'),
-                      ),
+                      ],
                     ),
                   ],
                 ),
