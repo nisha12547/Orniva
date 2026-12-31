@@ -27,7 +27,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Explore Heritage'), findsOneWidget);
-    expect(find.text('18 pieces'), findsOneWidget);
+    expect(find.text('26 pieces'), findsOneWidget);
     expect(find.byType(JewelleryPhoto), findsWidgets);
 
     // Filter by category (scroll chip into view on narrow phone viewport)
@@ -35,13 +35,15 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(FilterChip, 'Filigree'));
     await tester.pumpAndSettle();
-    expect(find.text('2 pieces'), findsOneWidget);
+    expect(find.text('4 pieces'), findsOneWidget);
     expect(find.text('Cuttack Tarakasi Choker'), findsOneWidget);
 
-    // Reset filters
+    // Reset filters (ensure scrolled out from under AppBar)
+    await tester.ensureVisible(find.text('Reset filters'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Reset filters'));
     await tester.pumpAndSettle();
-    expect(find.text('18 pieces'), findsOneWidget);
+    expect(find.text('26 pieces'), findsOneWidget);
 
     // Filter by region
     await tester.ensureVisible(find.widgetWithText(ChoiceChip, 'Tamil Nadu'));

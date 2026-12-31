@@ -47,3 +47,7 @@ git_commit_-m_[RSHIFT]'[LSHIFT]O[BACKSPACE][LSHIFT]Implemented_[LSHIFT]Jewell[BA
 go[BACKSPACE]it_push
 [LSHIFT]Prompt_12_-_[LSHIFT]Jewellery_[LSHIFT]Details[RSHIFT]
 [LSHIFT]Build_details[BACKSPACE]ed_jewellery_o[BACKSPACE]information_screens_with_large_photographs,_jewellery_names,_origin,_historical_background,_materials,_cultural_significance_and_traditional_uses._[LSHIFT]Include_a_working_save_option.git_add_.
+git_commit_-m_[RSHIFT]'[LSHIFT]Implemenet[BACKSPACE][BACKSPACE]ted_jewellery_database[RSHIFT]'
+git_push
+[LSHIFT]Prompt_13_-_[LSHIFT]Regional_cp[BACKSPACE]ollections[RSHIFT]
+[LSHIFT]Add_traditional_jewl[BACKSPACE]ellery_collections_frok[BACKSPACE],[BACKSPACE]m_[LSHIFT]t[BACKSPACE][LSHIFT]Tamil_[LSHIFT]Nadu,_[LSHIFT]Kerala,_[LSHIFT]Karnataka,_[LSHIFT]Andhra_[LSHIFT]Pradesh,_[LSHIFT]P[BACKSPACE][LSHIFT]Raha[BACKSPACE][BACKSPACE]jasthan,_[LSHIFT]Gujarat_and_[LSHIFT]other_[LSHIFT]Indian_regions._[LSHIFT]Display_significanve_and[BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE]ce_an[BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE]relevant_regional_jewellery_i[BACKSPACE]with_informative_descriptions_and_genuine_exap[BACKSPACE]mples.git_add_.

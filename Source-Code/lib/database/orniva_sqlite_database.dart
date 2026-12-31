@@ -99,7 +99,7 @@ class OrnivaSqliteDatabase {
   }) async {
     final db = await database;
     final count = await countJewellery();
-    if (count == 0) {
+    if (count < seedItems.length) {
       await seedCatalog(db, seedItems);
     }
   }

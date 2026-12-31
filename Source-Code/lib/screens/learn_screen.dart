@@ -33,7 +33,6 @@ class _LearnScreenState extends State<LearnScreen> {
   String _selectedRegion = 'All';
 
   static final List<String> _categories = ['All', ...JewelleryOptions.craftStyles];
-  static const List<String> _regions = ['All', 'Rajasthan', 'Tamil Nadu', 'Odisha', 'Gujarat'];
 
   @override
   void dispose() {
@@ -79,6 +78,10 @@ class _LearnScreenState extends State<LearnScreen> {
     final colors = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
     final isWide = AppSpacing.isWide(context);
+    final regionOptions = [
+      'All',
+      ...provider.regionalCollections.map((r) => r.region),
+    ];
 
     final filtered = provider
         .searchPieces(_searchQuery, category: _selectedCategory)
@@ -185,7 +188,7 @@ class _LearnScreenState extends State<LearnScreen> {
               SingleChildScrollView(
                 scrollDirection: Axis.horizontal,
                 child: Row(
-                  children: _regions.map((region) {
+                  children: regionOptions.map((region) {
                     final selected = _selectedRegion == region;
                     return Padding(
                       padding: const EdgeInsets.only(right: AppSpacing.sm),

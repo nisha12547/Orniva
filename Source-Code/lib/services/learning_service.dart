@@ -563,9 +563,241 @@ class LearningService {
       icon: Icons.workspace_premium_outlined,
       imagePath: 'assets/images/thanjavur_lakshmi_set.jpg',
     ),
+
+    // Kerala (Malabar Heritage)
+    JewelleryPiece(
+      id: 'kerala_palakka_mala',
+      name: 'Malabar Palakka Mala',
+      craftId: 'temple',
+      categoryId: 'necklaces',
+      category: 'Temple',
+      origin: 'Thrissur & Kozhikode, Kerala',
+      region: 'Kerala',
+      era: '18th Century',
+      material: '22K yellow gold links set with glossy leaf-shaped emerald green glass or enamel cabochons',
+      metalLabel: '22K Yellow Gold',
+      gemstoneLabel: 'Palakka Emerald',
+      description:
+          'Iconic Kerala necklace lined with verdant leaf-shaped palakka motifs that echo the lush monsoon foliage of Malabar.',
+      history:
+          'Treasured across Nair and Syrian Christian households of Kerala, handcrafted by Thrissur goldsmith guilds.',
+      culturalSignificance:
+          'Green palakka leaves symbolize fertility, renewal, harmony, and nature’s abundance.',
+      traditionalUsage:
+          'Styled over crisp ivory Kasavu sarees for Onam, Vishu, and traditional Kerala weddings.',
+      accentColor: Color(0xFF1E7B4F),
+      icon: Icons.eco_outlined,
+      imagePath: 'assets/images/royal_meenakari_jhumka.jpg',
+    ),
+    JewelleryPiece(
+      id: 'kerala_kasumala',
+      name: 'Kerala Kasumala Coin Necklace',
+      craftId: 'temple',
+      categoryId: 'necklaces',
+      category: 'Temple',
+      origin: 'Thrissur, Kerala',
+      region: 'Kerala',
+      era: 'Classical Era',
+      material: '22K solid gold overlapping stamped Lakshmi coins linked along a flexible braided spine',
+      metalLabel: '22K Solid Gold',
+      gemstoneLabel: 'Stamped Gold Coins',
+      description:
+          'Graceful collar of overlapping embossed gold coins designed to shimmer seamlessly against the neckline.',
+      history:
+          'Evolved from historic trade-coin necklaces worn in coastal Malabar ports into Kerala’s quintessential bridal heirloom.',
+      culturalSignificance:
+          'Each coin represents Goddess Lakshmi’s blessing of financial security and lasting fortune.',
+      traditionalUsage:
+          'A centerpiece ornament during Kerala bridal ceremonies and auspicious family occasions.',
+      accentColor: Color(0xFFB08427),
+      icon: Icons.monetization_on_outlined,
+      imagePath: 'assets/images/thanjavur_lakshmi_set.jpg',
+    ),
+
+    // Karnataka (Kodava & Mysore Heritage)
+    JewelleryPiece(
+      id: 'coorg_jomale_necklace',
+      name: 'Coorg Jomale Bead Necklace',
+      craftId: 'temple',
+      categoryId: 'necklaces',
+      category: 'Temple',
+      origin: 'Kodagu (Coorg), Karnataka',
+      region: 'Karnataka',
+      era: 'Folk Heritage',
+      material: 'Ribbed hollow 22K gold beads alternating with coral stones strung on black silk cord',
+      metalLabel: '22K Gold Beads',
+      gemstoneLabel: 'Coral & Black Silk',
+      description:
+          'Distinguished Kodava necklace pairing handcrafted gold beads with vibrant red coral and a slender waist tassel.',
+      history:
+          'Crafted by Kodagu hereditary artisans for centuries to celebrate warrior-clan heritage and highland traditions.',
+      culturalSignificance:
+          'Represents marital honor, courage, and deep cultural pride among Kodava families.',
+      traditionalUsage:
+          'Worn over draped Kodagu sarees during weddings, Puthari harvest festival, and Kailpodh.',
+      accentColor: Color(0xFF9B1B30),
+      icon: Icons.spa_outlined,
+      imagePath: 'assets/images/thanjavur_lakshmi_set.jpg',
+    ),
+    JewelleryPiece(
+      id: 'mysore_manga_mala',
+      name: 'Mysore Manga Mala',
+      craftId: 'temple',
+      categoryId: 'bridal_jewellery',
+      category: 'Temple',
+      origin: 'Mysuru, Karnataka',
+      region: 'Karnataka',
+      era: 'Wodeyar Era',
+      material: '22K gold paisley mango-bud links studded with Kemp rubies and uncut diamond clusters',
+      metalLabel: '22K Gold',
+      gemstoneLabel: 'Kemp & Uncut Stones',
+      description:
+          'Regal necklace shaped from repeating mango-blossom motifs inspired by Mysore palace frescoes and temple carvings.',
+      history:
+          'Patronized by the Wodeyar court of Mysore, uniting royal gem-setting finesse with classic South Indian symbolism.',
+      culturalSignificance:
+          'The paisley mango motif represents growth, auspiciousness, and eternal love.',
+      traditionalUsage:
+          'Worn with Mysore silk sarees during Dasara celebrations, engagements, and bridal muhurthams.',
+      accentColor: Color(0xFF7A1E2C),
+      icon: Icons.workspace_premium_outlined,
+      imagePath: 'assets/images/jaipur_kundan_haar.jpg',
+    ),
+
+    // Andhra Pradesh (Nakshi & Vaddanam Craft)
+    JewelleryPiece(
+      id: 'andhra_nakshi_haram',
+      name: 'Andhra Nakshi Mango Haram',
+      craftId: 'temple',
+      categoryId: 'necklaces',
+      category: 'Temple',
+      origin: 'Machilipatnam & Vijayawada, Andhra Pradesh',
+      region: 'Andhra Pradesh',
+      era: 'Vijayanagara Era',
+      material: '22K deep-relief repoussé gold inlaid with ruby Kemp cabochons and emerald droplets',
+      metalLabel: '22K Nakshi Gold',
+      gemstoneLabel: 'Ruby & Emerald',
+      description:
+          'Dramatic long haram sculpted in high-relief Nakshi technique depicting lush peacocks, lotuses, and mango motifs.',
+      history:
+          'Perfected by Andhra Nakshi artisans during the Vijayanagara empire using hand-hammered pitch chasing.',
+      culturalSignificance:
+          'Celebrates sculptural storytelling and devotion passed down across coastal and Rayalaseema lineages.',
+      traditionalUsage:
+          'Worn in layered stacks during Telugu weddings, Kuchipudi performances, and Ugadi.',
+      accentColor: Color(0xFF8C4E2B),
+      icon: Icons.temple_hindu_outlined,
+      imagePath: 'assets/images/thanjavur_lakshmi_set.jpg',
+    ),
+    JewelleryPiece(
+      id: 'andhra_peacock_vaddanam',
+      name: 'Bridal Peacock Vaddanam',
+      craftId: 'temple',
+      categoryId: 'waist_belts',
+      category: 'Temple',
+      origin: 'Tirupati & Guntur, Andhra Pradesh',
+      region: 'Andhra Pradesh',
+      era: 'Heritage Bridal',
+      material: '22K sculpted antique gold hinged belt with dancing peacock reliefs and Kemp stones',
+      metalLabel: '22K Antique Gold',
+      gemstoneLabel: 'Kemp & Pearl',
+      description:
+          'Heirloom bridal waist belt anchored by twin sculpted peacocks framing an embossed floral medallion.',
+      history:
+          'Long prized in Telugu bridal trousseaus as a masterwork of dimensional Nakshi goldsmithing.',
+      culturalSignificance:
+          'Peacocks signify beauty, auspicious rain, and joyful prosperity in married life.',
+      traditionalUsage:
+          'Fastened over Uppada or Dharmavaram silk sarees during the wedding ceremony.',
+      accentColor: Color(0xFFB08427),
+      icon: Icons.horizontal_rule_rounded,
+      imagePath: 'assets/images/thanjavur_lakshmi_set.jpg',
+    ),
+
+    // West Bengal (Kolkata Gold Filigree & Bridal)
+    JewelleryPiece(
+      id: 'bengal_shankha_pola_set',
+      name: 'Bengali Shankha-Pola & Chur',
+      craftId: 'filigree',
+      categoryId: 'bangles',
+      category: 'Filigree',
+      origin: 'Kolkata & Bishnupur, West Bengal',
+      region: 'West Bengal',
+      era: 'Classical Tradition',
+      material: 'Hand-carved white conch shell (shankha), red coral (pola), and 22K gold filigree band',
+      metalLabel: '22K Gold & Shell',
+      gemstoneLabel: 'Conch & Coral',
+      description:
+          'Iconic Bengali bridal wrist trio combining carved white conch, crimson coral bangles, and delicate gold trim.',
+      history:
+          'Rooted in centuries-old coastal Bengal traditions linking sacred conch craft with Kolkata’s fine goldsmiths.',
+      culturalSignificance:
+          'White and red symbolize purity, strength, auspicious marriage, and lifelong vitality.',
+      traditionalUsage:
+          'Presented during Bengali wedding rituals and worn daily alongside festive gold churs.',
+      accentColor: Color(0xFF9B1B30),
+      icon: Icons.radio_button_unchecked_rounded,
+      imagePath: 'assets/images/cuttack_tarakasi_choker.jpg',
+    ),
+    JewelleryPiece(
+      id: 'kolkata_gold_sitahar',
+      name: 'Kolkata Gold Filigree Sitahar',
+      craftId: 'filigree',
+      categoryId: 'necklaces',
+      category: 'Filigree',
+      origin: 'Bowbazar, Kolkata, West Bengal',
+      region: 'West Bengal',
+      era: '19th Century',
+      material: '22K featherlight hand-cut gold filigree links with fine granulation and floral drops',
+      metalLabel: '22K Filigree Gold',
+      gemstoneLabel: 'Gold Granulation',
+      description:
+          'Sweeping multi-strand heritage necklace known for remarkably airy, lace-like Bengali gold craftsmanship.',
+      history:
+          'Created by master karigars of Kolkata’s historic Bowbazar workshops renowned for razor-fine piercing and wirework.',
+      culturalSignificance:
+          'A treasured family heirloom symbolizing poetic grace, artistry, and enduring legacy.',
+      traditionalUsage:
+          'Paired with red Banarasi or Baluchari sarees during Bengali weddings and Durga Puja.',
+      accentColor: Color(0xFFB08427),
+      icon: Icons.diamond_outlined,
+      imagePath: 'assets/images/jaipur_kundan_haar.jpg',
+    ),
   ];
 
   static const List<RegionalCollection> regionalCollections = [
+    RegionalCollection(
+      id: 'tamil_nadu',
+      region: 'Tamil Nadu',
+      tagline: 'Thanjavur Temple Gold',
+      specialty: 'Sculpted deity & Kemp motifs',
+      accentColor: Color(0xFFB08427),
+      icon: Icons.temple_hindu_outlined,
+    ),
+    RegionalCollection(
+      id: 'kerala',
+      region: 'Kerala',
+      tagline: 'Malabar Palakka & Kasumala',
+      specialty: 'Emerald leaf & gold coin work',
+      accentColor: Color(0xFF1E7B4F),
+      icon: Icons.eco_outlined,
+    ),
+    RegionalCollection(
+      id: 'karnataka',
+      region: 'Karnataka',
+      tagline: 'Mysore & Kodava Heritage',
+      specialty: 'Jomale beads & Manga Mala',
+      accentColor: Color(0xFF8C4E2B),
+      icon: Icons.spa_outlined,
+    ),
+    RegionalCollection(
+      id: 'andhra_pradesh',
+      region: 'Andhra Pradesh',
+      tagline: 'Nakshi Haram & Vaddanam',
+      specialty: 'High-relief peacock sculpting',
+      accentColor: Color(0xFF9B1B30),
+      icon: Icons.wb_sunny_outlined,
+    ),
     RegionalCollection(
       id: 'rajasthan',
       region: 'Rajasthan',
@@ -575,12 +807,12 @@ class LearningService {
       icon: Icons.fort_outlined,
     ),
     RegionalCollection(
-      id: 'tamil_nadu',
-      region: 'Tamil Nadu',
-      tagline: 'Thanjavur Temple Gold',
-      specialty: 'Sculpted deity & Kemp motifs',
-      accentColor: Color(0xFFB08427),
-      icon: Icons.temple_hindu_outlined,
+      id: 'gujarat',
+      region: 'Gujarat',
+      tagline: 'Kutch & Jadau Bridal',
+      specialty: 'Statement silver & Polki work',
+      accentColor: Color(0xFF287C82),
+      icon: Icons.auto_awesome_outlined,
     ),
     RegionalCollection(
       id: 'odisha',
@@ -591,12 +823,12 @@ class LearningService {
       icon: Icons.grain_outlined,
     ),
     RegionalCollection(
-      id: 'gujarat',
-      region: 'Gujarat',
-      tagline: 'Kutch & Jadau Bridal',
-      specialty: 'Statement silver & Polki work',
-      accentColor: Color(0xFF287C82),
-      icon: Icons.wb_sunny_outlined,
+      id: 'west_bengal',
+      region: 'West Bengal',
+      tagline: 'Kolkata Filigree & Shankha',
+      specialty: 'Lace-fine gold & bridal bangles',
+      accentColor: Color(0xFF6B1D2A),
+      icon: Icons.workspace_premium_outlined,
     ),
   ];
 

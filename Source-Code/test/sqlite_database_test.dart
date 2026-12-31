@@ -25,12 +25,12 @@ void main() {
     return OrnivaSqliteDatabase(database: rawDb);
   }
 
-  test('SQLite seeds all 18 structured jewellery records with required heritage fields', () async {
+  test('SQLite seeds all 26 structured jewellery records with required heritage fields', () async {
     final db = await openInMemoryDb();
     addTearDown(db.close);
 
     final count = await db.countJewellery();
-    expect(count, 18);
+    expect(count, 26);
 
     final items = await db.getAllJewellery();
     for (final item in items) {
@@ -50,10 +50,22 @@ void main() {
     addTearDown(db.close);
 
     final waistBelts = await db.getJewelleryByCategory('waist_belts');
-    expect(waistBelts.length, 2);
+    expect(waistBelts.length, 3);
 
     final odishaItems = await db.getJewelleryByRegion('Odisha');
     expect(odishaItems.length, 2);
+
+    final keralaItems = await db.getJewelleryByRegion('Kerala');
+    expect(keralaItems.length, 2);
+
+    final karnatakaItems = await db.getJewelleryByRegion('Karnataka');
+    expect(karnatakaItems.length, 2);
+
+    final andhraItems = await db.getJewelleryByRegion('Andhra Pradesh');
+    expect(andhraItems.length, 2);
+
+    final bengalItems = await db.getJewelleryByRegion('West Bengal');
+    expect(bengalItems.length, 2);
 
     final searchByCultural = await db.searchJewellery('ajna chakra');
     expect(searchByCultural.length, 1);

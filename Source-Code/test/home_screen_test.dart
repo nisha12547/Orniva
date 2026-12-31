@@ -81,7 +81,7 @@ void main() {
     expect(find.text('Your viewing history is empty'), findsNothing);
   });
 
-  testWidgets('Regional collection card opens region sheet', (tester) async {
+  testWidgets('Regional collection card opens RegionalCollectionScreen', (tester) async {
     tester.view.physicalSize = const Size(420, 1200);
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.resetPhysicalSize);
@@ -94,8 +94,8 @@ void main() {
     await tester.tap(find.text('Rajasthan'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Rajasthan Collection'), findsOneWidget);
-    expect(find.text('Explore Rajasthan heritage'), findsOneWidget);
+    expect(find.text('Rajasthan Heritage'), findsOneWidget);
+    expect(find.text('Jaipur Kundan & Meenakari'), findsOneWidget);
   });
 
   testWidgets('Design Studio shortcut navigates to Design Studio', (tester) async {

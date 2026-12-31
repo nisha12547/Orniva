@@ -15,6 +15,7 @@ import '../widgets/orniva_logo.dart';
 import '../widgets/orniva_page_container.dart';
 import '../widgets/orniva_section_header.dart';
 import 'category_collection_screen.dart';
+import 'regional_collection_screen.dart';
 
 class DashboardScreen extends StatefulWidget {
   const DashboardScreen({
@@ -64,87 +65,14 @@ class _DashboardScreenState extends State<DashboardScreen> {
     );
   }
 
-  void _openRegionSheet(OrnivaProvider provider, RegionalCollection region) {
-    final pieces = provider.piecesForRegion(region.region);
-    showModalBottomSheet<void>(
-      context: context,
-      showDragHandle: true,
-      builder: (sheetContext) {
-        final textTheme = Theme.of(sheetContext).textTheme;
-        final colors = Theme.of(sheetContext).colorScheme;
-        return SafeArea(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(
-              AppSpacing.xl,
-              AppSpacing.sm,
-              AppSpacing.xl,
-              AppSpacing.xxl,
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text('${region.region} Collection', style: textTheme.headlineSmall),
-                const SizedBox(height: AppSpacing.xs),
-                Text(
-                  '${region.tagline}  •  ${region.specialty}',
-                  style: textTheme.bodyMedium?.copyWith(color: colors.onSurfaceVariant),
-                ),
-                const SizedBox(height: AppSpacing.lg),
-                for (final piece in pieces) ...[
-                  OrnivaInfoCard(
-                    onTap: () {
-                      Navigator.of(sheetContext).pop();
-                      _openPiece(provider, piece);
-                    },
-                    padding: const EdgeInsets.all(AppSpacing.md),
-                    child: Row(
-                      children: [
-                        Container(
-                          width: 48,
-                          height: 48,
-                          decoration: BoxDecoration(
-                            color: piece.accentColor.withValues(alpha: 0.16),
-                            borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
-                          ),
-                          child: Icon(piece.icon, color: piece.accentColor),
-                        ),
-                        const SizedBox(width: AppSpacing.md),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(piece.name, style: textTheme.titleMedium),
-                              Text(
-                                '${piece.category} • ${piece.gemstoneLabel}',
-                                style: textTheme.bodySmall,
-                              ),
-                            ],
-                          ),
-                        ),
-                        const Icon(Icons.chevron_right_rounded),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: AppSpacing.sm),
-                ],
-                const SizedBox(height: AppSpacing.md),
-                SizedBox(
-                  width: double.infinity,
-                  child: FilledButton.icon(
-                    onPressed: () {
-                      Navigator.of(sheetContext).pop();
-                      widget.onExploreLearn();
-                    },
-                    icon: const Icon(Icons.explore_outlined, size: 18),
-                    label: Text('Explore ${region.region} heritage'),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        );
-      },
+  void _openRegion(RegionalCollection region) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => RegionalCollectionScreen(
+          collection: region,
+          onOpenDesign: widget.onOpenDesign,
+        ),
+      ),
     );
   }
 
@@ -459,7 +387,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 itemBuilder: (context, index) {
                   final region = provider.regionalCollections[index];
                   return OrnivaInfoCard(
-                    onTap: () => _openRegionSheet(provider, region),
+                    onTap: () => _openRegion(region),
                     padding: const EdgeInsets.all(AppSpacing.md),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
