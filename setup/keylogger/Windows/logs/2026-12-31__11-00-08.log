@@ -39,3 +39,7 @@ git_commit_-m_[RSHIFT]'[LSHIFT]Implemented_home_screen[RSHIFT]'
 git_push
 [LSHIFT]Prompt__10_-_[LSHIFT]Cte[BACKSPACE][BACKSPACE]ategories[RSHIFT]
 [LSHIFT]Creat[BACKSPACE]te_a_[BACKSPACE][BACKSPACE]jewellery_ctegories[LEFT][LEFT][LEFT][LEFT][LEFT][LEFT][LEFT][LEFT]s[BACKSPACE]a[RIGHT][RIGHT][RIGHT][RIGHT][RIGHT][RIGHT][RIGHT][RIGHT]_includinhg[BACKSPACE][BACKSPACE]g_necl[BACKSPACE]klaces,_earrings,_bangles,_rings,_anklets,_wi[BACKSPACE]aist_belts_[BACKSPACE],_head_ornaments_and_brif[BACKSPACE]dal_jewellery._[LSHIFT]Each_category_must_display_its_relevant_jewellery_collection_using_local_data.git_add_.
+git_commit_-m_[RSHIFT]'[LSHIFT]Implemented_categi[BACKSPACE]ories[RSHIFT]'[LEFT][LEFT][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][RIGHT][BACKSPACE][BACKSPACE]explore_screeb[BACKSPACE]n
+git_push
+[LSHIFT]Prompt_11-_[BACKSPACE][BACKSPACE]_-_[LSHIFT]Jewellery_database[RSHIFT]
+[LSHIFT]Create_strucy[BACKSPACE]tured_jewellery_data_containinng_[BACKSPACE][BACKSPACE][BACKSPACE]g_names,_descriptions,_origins,_regions,_material,_history,_cultural_significance_and_traditional_usage._[LSHIFT]Usec[BACKSPACE]_res[BACKSPACE]usable_[LSHIFT]dart_models_and_[LSHIFT]SQLite_for_local_storage._[LSHIFT]Do_nor_[BACKSPACE]t_[BACKSPACE][BACKSPACE][BACKSPACE]t_use_cloud_databases.git_add_.

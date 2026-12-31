@@ -1,6 +1,8 @@
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../database/local_database.dart';
+import '../database/orniva_sqlite_database.dart';
 import '../models/jewellery_category.dart';
 import '../models/jewellery_craft.dart';
 import '../models/jewellery_design.dart';
@@ -8,20 +10,23 @@ import '../models/jewellery_piece.dart';
 import '../services/design_service.dart';
 import '../services/learning_service.dart';
 
-/// Pure Flutter state manager using ChangeNotifier (no external state package).
+/// Pure Flutter state manager using ChangeNotifier backed by local SQLite + prefs.
 class OrnivaProvider extends ChangeNotifier {
   OrnivaProvider({
     DesignService? designService,
     LearningService? learningService,
+    this._sqliteDatabase,
   })  : _designService = designService ?? DesignService(LocalDatabase()),
         _learningService = learningService ?? const LearningService();
 
   final DesignService _designService;
   final LearningService _learningService;
+  OrnivaSqliteDatabase? _sqliteDatabase;
 
   bool _isInitialized = false;
-  bool _hasCompletedOnboarding = false;
+  bool _sqliteActive = false;
   ThemeMode _themeMode = ThemeMode.system;
+  List<JewelleryPiece> _catalogPieces = LearningService.featuredPieces;
   List<JewelleryDesign> _designs = [];
   Set<String> _bookmarks = {};
   Set<String> _completedModules = {};
@@ -29,12 +34,14 @@ class OrnivaProvider extends ChangeNotifier {
   List<String> _recentlyViewedIds = [];
 
   bool get isInitialized => _isInitialized;
+  bool get sqliteActive => _sqliteActive;
   bool get hasCompletedOnboarding => _hasCompletedOnboarding;
+  bool _hasCompletedOnboarding = false;
   ThemeMode get themeMode => _themeMode;
   List<JewelleryCraft> get crafts => _learningService.getAllCrafts();
   List<JewelleryCategory> get jewelleryCategories =>
       _learningService.getJewelleryCategories();
-  List<JewelleryPiece> get featuredPieces => _learningService.getFeaturedPieces();
+  List<JewelleryPiece> get featuredPieces => List.unmodifiable(_catalogPieces);
   List<RegionalCollection> get regionalCollections =>
       _learningService.getRegionalCollections();
   List<JewelleryDesign> get designs => List.unmodifiable(_designs);
@@ -43,22 +50,74 @@ class OrnivaProvider extends ChangeNotifier {
   Map<String, int> get quizScores => Map.unmodifiable(_quizScores);
   List<String> get recentlyViewedIds => List.unmodifiable(_recentlyViewedIds);
 
+  JewelleryPiece? findPieceById(String id) {
+    for (final piece in _catalogPieces) {
+      if (piece.id == id) return piece;
+    }
+    return null;
+  }
+
   List<JewelleryPiece> get recentlyViewedPieces => _recentlyViewedIds
-      .map(_learningService.findPieceById)
+      .map(findPieceById)
       .whereType<JewelleryPiece>()
       .toList();
 
-  List<JewelleryPiece> searchPieces(String query, {String? category}) =>
-      _learningService.searchPieces(query, category: category);
+  List<JewelleryPiece> searchPieces(String query, {String? category}) {
+    final normalized = query.trim().toLowerCase();
+    return _catalogPieces.where((piece) {
+      final matchesCategory = category == null ||
+          category == 'All' ||
+          piece.category.toLowerCase() == category.toLowerCase();
+      if (!matchesCategory) return false;
+      if (normalized.isEmpty) return true;
+      return piece.name.toLowerCase().contains(normalized) ||
+          piece.region.toLowerCase().contains(normalized) ||
+          piece.origin.toLowerCase().contains(normalized) ||
+          piece.material.toLowerCase().contains(normalized) ||
+          piece.history.toLowerCase().contains(normalized) ||
+          piece.culturalSignificance.toLowerCase().contains(normalized) ||
+          piece.traditionalUsage.toLowerCase().contains(normalized) ||
+          piece.category.toLowerCase().contains(normalized) ||
+          piece.categoryId.toLowerCase().contains(normalized) ||
+          piece.metalLabel.toLowerCase().contains(normalized) ||
+          piece.gemstoneLabel.toLowerCase().contains(normalized) ||
+          piece.description.toLowerCase().contains(normalized);
+    }).toList();
+  }
 
-  List<JewelleryPiece> piecesForRegion(String region) =>
-      _learningService.getPiecesByRegion(region);
+  List<JewelleryPiece> piecesForRegion(String region) {
+    final target = region.toLowerCase();
+    return _catalogPieces
+        .where((piece) => piece.region.toLowerCase() == target)
+        .toList();
+  }
 
-  List<JewelleryPiece> piecesForCategory(String categoryId) =>
-      _learningService.getPiecesByCategoryId(categoryId);
+  List<JewelleryPiece> piecesForCategory(String categoryId) {
+    return _catalogPieces
+        .where((piece) => piece.categoryId == categoryId)
+        .toList();
+  }
 
   Future<void> initialize() async {
     if (_isInitialized) return;
+
+    // Load structured jewellery catalog from local SQLite when available (non-web).
+    if (!kIsWeb) {
+      try {
+        _sqliteDatabase ??= OrnivaSqliteDatabase();
+        await _sqliteDatabase!.seedIfEmpty();
+        final dbItems = await _sqliteDatabase!.getAllJewellery();
+        if (dbItems.isNotEmpty) {
+          _catalogPieces = dbItems;
+          _sqliteActive = true;
+        }
+      } catch (_) {
+        // Gracefully fall back to bundled seed list in environments without SQLite bindings.
+        _catalogPieces = LearningService.featuredPieces;
+        _sqliteActive = false;
+      }
+    }
+
     _designs = await _designService.loadDesigns();
     _bookmarks = await _designService.loadBookmarks();
     _completedModules = await _designService.loadCompletedModules();
@@ -93,12 +152,18 @@ class OrnivaProvider extends ChangeNotifier {
     _designs = [design, ..._designs];
     notifyListeners();
     await _designService.saveDesigns(_designs);
+    if (_sqliteActive && _sqliteDatabase != null) {
+      await _sqliteDatabase!.upsertDesign(design);
+    }
   }
 
   Future<void> deleteDesign(String id) async {
     _designs = _designs.where((item) => item.id != id).toList();
     notifyListeners();
     await _designService.saveDesigns(_designs);
+    if (_sqliteActive && _sqliteDatabase != null) {
+      await _sqliteDatabase!.deleteDesign(id);
+    }
   }
 
   Future<void> toggleBookmark(String craftId) async {

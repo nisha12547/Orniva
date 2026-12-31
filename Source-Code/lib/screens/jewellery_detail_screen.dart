@@ -128,6 +128,43 @@ class JewelleryDetailScreen extends StatelessWidget {
                   const OrnivaSectionHeader(title: 'About This Piece'),
                   const SizedBox(height: AppSpacing.sm),
                   Text(piece.description, style: textTheme.bodyLarge),
+                  const SizedBox(height: AppSpacing.xl),
+                  OrnivaInfoCard(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        _DetailFactRow(
+                          icon: Icons.place_outlined,
+                          label: 'Origin & Region',
+                          value: '${piece.origin} (${piece.region})',
+                        ),
+                        const Divider(height: AppSpacing.xl),
+                        _DetailFactRow(
+                          icon: Icons.layers_outlined,
+                          label: 'Material Composition',
+                          value: piece.material,
+                        ),
+                        const Divider(height: AppSpacing.xl),
+                        _DetailFactRow(
+                          icon: Icons.history_edu_outlined,
+                          label: 'History',
+                          value: piece.history,
+                        ),
+                        const Divider(height: AppSpacing.xl),
+                        _DetailFactRow(
+                          icon: Icons.auto_awesome_outlined,
+                          label: 'Cultural Significance',
+                          value: piece.culturalSignificance,
+                        ),
+                        const Divider(height: AppSpacing.xl),
+                        _DetailFactRow(
+                          icon: Icons.celebration_outlined,
+                          label: 'Traditional Usage',
+                          value: piece.traditionalUsage,
+                        ),
+                      ],
+                    ),
+                  ),
                   if (craft != null) ...[
                     const SizedBox(height: AppSpacing.xxl),
                     OrnivaSectionHeader(
@@ -215,6 +252,45 @@ class JewelleryDetailScreen extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+class _DetailFactRow extends StatelessWidget {
+  const _DetailFactRow({
+    required this.icon,
+    required this.label,
+    required this.value,
+  });
+
+  final IconData icon;
+  final String label;
+  final String value;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
+
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Icon(icon, size: 20, color: colors.secondary),
+        const SizedBox(width: AppSpacing.md),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                label,
+                style: textTheme.labelLarge?.copyWith(color: colors.primary),
+              ),
+              const SizedBox(height: 3),
+              Text(value, style: textTheme.bodyMedium),
+            ],
+          ),
+        ),
+      ],
     );
   }
 }
