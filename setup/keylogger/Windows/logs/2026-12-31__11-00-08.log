@@ -1,1 +1,8 @@
-._
+._[LSHIFT]No_backend_technologies.[BACKSPACE]git_init
+git_remote_remove_origin
+git_remote_add_origin_
+git_add_.
+git_commit_-m_[RSHIFT]'[LSHIFT]Implemented_analysis[RSHIFT]'
+git_branch_-[LSHIFT]M_main
+git_push_-u_origin_main
+git_pull_origin_main_--allow-unrelated-histories
