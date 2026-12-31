@@ -58,4 +58,12 @@ class DesignService {
   Future<void> saveThemeModeName(String modeName) async {
     await _database.writeString(AppConstants.themeModeKey, modeName);
   }
+
+  Future<bool> loadOnboardingCompleted() async {
+    return _database.readBool(AppConstants.onboardingCompletedKey);
+  }
+
+  Future<void> saveOnboardingCompleted(bool completed) async {
+    await _database.writeBool(AppConstants.onboardingCompletedKey, completed);
+  }
 }

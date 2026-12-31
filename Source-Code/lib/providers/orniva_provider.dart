@@ -18,6 +18,7 @@ class OrnivaProvider extends ChangeNotifier {
   final LearningService _learningService;
 
   bool _isInitialized = false;
+  bool _hasCompletedOnboarding = false;
   ThemeMode _themeMode = ThemeMode.system;
   List<JewelleryDesign> _designs = [];
   Set<String> _bookmarks = {};
@@ -25,6 +26,7 @@ class OrnivaProvider extends ChangeNotifier {
   Map<String, int> _quizScores = {};
 
   bool get isInitialized => _isInitialized;
+  bool get hasCompletedOnboarding => _hasCompletedOnboarding;
   ThemeMode get themeMode => _themeMode;
   List<JewelleryCraft> get crafts => _learningService.getAllCrafts();
   List<JewelleryDesign> get designs => List.unmodifiable(_designs);
@@ -40,8 +42,16 @@ class OrnivaProvider extends ChangeNotifier {
     _quizScores = await _designService.loadQuizScores();
     final savedTheme = await _designService.loadThemeModeName();
     _themeMode = _parseThemeMode(savedTheme);
+    _hasCompletedOnboarding = await _designService.loadOnboardingCompleted();
     _isInitialized = true;
     notifyListeners();
+  }
+
+  Future<void> completeOnboarding() async {
+    if (_hasCompletedOnboarding) return;
+    _hasCompletedOnboarding = true;
+    notifyListeners();
+    await _designService.saveOnboardingCompleted(true);
   }
 
   Future<void> setThemeMode(ThemeMode mode) async {

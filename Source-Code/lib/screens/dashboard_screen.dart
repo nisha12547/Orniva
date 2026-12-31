@@ -6,6 +6,7 @@ import '../constants/app_spacing.dart';
 import '../providers/orniva_provider.dart';
 import '../utils/formatters.dart';
 import '../widgets/orniva_info_card.dart';
+import '../widgets/orniva_logo.dart';
 import '../widgets/orniva_page_container.dart';
 import '../widgets/orniva_section_header.dart';
 
@@ -36,18 +37,7 @@ class DashboardScreen extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  Container(
-                    width: 44,
-                    height: 44,
-                    decoration: BoxDecoration(
-                      color: colors.primaryContainer,
-                      borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
-                      border: Border.all(
-                        color: colors.secondary.withValues(alpha: 0.4),
-                      ),
-                    ),
-                    child: Icon(Icons.diamond_outlined, color: colors.primary, size: 22),
-                  ),
+                  OrnivaLogo(size: 46, onDark: isDark),
                   const SizedBox(width: AppSpacing.md),
                   Expanded(
                     child: Column(

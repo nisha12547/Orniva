@@ -3,15 +3,43 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:orniva/app.dart';
+import 'package:orniva/constants/app_constants.dart';
+import 'package:orniva/screens/onboarding_screen.dart';
+import 'package:orniva/screens/splash_screen.dart';
 import 'package:orniva/widgets/orniva_bottom_nav.dart';
+import 'package:orniva/widgets/orniva_logo.dart';
 
 void main() {
   setUp(() {
+    SharedPreferences.setMockInitialValues({
+      AppConstants.onboardingCompletedKey: true,
+    });
+  });
+
+  testWidgets('Splash screen displays logo and transitions to onboarding on first launch', (tester) async {
     SharedPreferences.setMockInitialValues({});
+
+    await tester.pumpWidget(const OrnivaApp());
+    expect(find.byType(SplashScreen), findsOneWidget);
+    expect(find.byType(OrnivaLogo), findsOneWidget);
+    expect(find.text('ORNIVA'), findsOneWidget);
+
+    // Advance past splash animation and auto-transition duration
+    await tester.pump(const Duration(milliseconds: 2300));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(OnboardingScreen), findsOneWidget);
+    expect(find.text('Discover Timeless Crafts'), findsOneWidget);
+
+    // Skipping onboarding transitions smoothly to the main 5-tab shell
+    await tester.tap(find.text('Skip'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(OrnivaBottomNav), findsOneWidget);
   });
 
   testWidgets('ORNIVA renders 5-section bottom navigation bar', (tester) async {
-    await tester.pumpWidget(const OrnivaApp());
+    await tester.pumpWidget(const OrnivaApp(showSplash: false));
     await tester.pumpAndSettle();
 
     expect(find.byType(OrnivaBottomNav), findsOneWidget);
@@ -25,7 +53,7 @@ void main() {
   });
 
   testWidgets('ORNIVA navigates smoothly across all 5 tabs', (tester) async {
-    await tester.pumpWidget(const OrnivaApp());
+    await tester.pumpWidget(const OrnivaApp(showSplash: false));
     await tester.pumpAndSettle();
 
     await tester.tap(find.text('Explore'));
@@ -46,7 +74,7 @@ void main() {
   });
 
   testWidgets('Theme toggle switches light and dark themes', (tester) async {
-    await tester.pumpWidget(const OrnivaApp());
+    await tester.pumpWidget(const OrnivaApp(showSplash: false));
     await tester.pumpAndSettle();
 
     final toggleButton = find.byIcon(Icons.dark_mode_outlined);
@@ -65,7 +93,7 @@ void main() {
 
     // Narrow Android phone viewport
     tester.view.physicalSize = const Size(360, 780);
-    await tester.pumpWidget(const OrnivaApp());
+    await tester.pumpWidget(const OrnivaApp(showSplash: false));
     await tester.pumpAndSettle();
     expect(find.byType(OrnivaBottomNav), findsOneWidget);
     expect(find.byType(NavigationRail), findsNothing);

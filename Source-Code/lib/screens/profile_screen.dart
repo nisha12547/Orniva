@@ -5,6 +5,7 @@ import '../constants/app_spacing.dart';
 import '../providers/orniva_provider.dart';
 import '../utils/formatters.dart';
 import '../widgets/orniva_info_card.dart';
+import '../widgets/orniva_logo.dart';
 import '../widgets/orniva_page_container.dart';
 import '../widgets/orniva_section_header.dart';
 
@@ -31,22 +32,9 @@ class ProfileScreen extends StatelessWidget {
                 padding: const EdgeInsets.all(AppSpacing.xl),
                 child: Row(
                   children: [
-                    Container(
-                      width: 60,
-                      height: 60,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: colors.primaryContainer,
-                        border: Border.all(
-                          color: colors.secondary.withValues(alpha: 0.6),
-                          width: 2,
-                        ),
-                      ),
-                      child: Icon(
-                        Icons.diamond_outlined,
-                        color: colors.primary,
-                        size: 28,
-                      ),
+                    OrnivaLogo(
+                      size: 62,
+                      onDark: Theme.of(context).brightness == Brightness.dark,
                     ),
                     const SizedBox(width: AppSpacing.lg),
                     Expanded(

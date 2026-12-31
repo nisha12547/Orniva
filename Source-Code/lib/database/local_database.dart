@@ -55,6 +55,16 @@ class LocalDatabase {
     await prefs.setString(key, value);
   }
 
+  Future<bool> readBool(String key, {bool fallback = false}) async {
+    final prefs = await _instance();
+    return prefs.getBool(key) ?? fallback;
+  }
+
+  Future<void> writeBool(String key, bool value) async {
+    final prefs = await _instance();
+    await prefs.setBool(key, value);
+  }
+
   Future<Map<String, int>> readIntMap(String key) async {
     final prefs = await _instance();
     final raw = prefs.getString(key);
