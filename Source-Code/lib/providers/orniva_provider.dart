@@ -106,6 +106,16 @@ class OrnivaProvider extends ChangeNotifier {
     }
 
     _designs = await _designService.loadDesigns();
+    if (_sqliteActive && _sqliteDatabase != null) {
+      final sqlDesigns = await _sqliteDatabase!.getAllDesigns();
+      if (sqlDesigns.isNotEmpty) {
+        _designs = sqlDesigns;
+      } else if (_designs.isNotEmpty) {
+        for (final legacy in _designs) {
+          await _sqliteDatabase!.upsertDesign(legacy);
+        }
+      }
+    }
     _bookmarks = await _designService.loadBookmarks();
     _completedModules = await _designService.loadCompletedModules();
     _quizScores = await _designService.loadQuizScores();
@@ -142,6 +152,31 @@ class OrnivaProvider extends ChangeNotifier {
     if (_sqliteActive && _sqliteDatabase != null) {
       await _sqliteDatabase!.upsertDesign(design);
     }
+  }
+
+  Future<void> updateDesign(JewelleryDesign design) async {
+    final stamped = design.copyWith(updatedAt: DateTime.now());
+    _designs = [
+      stamped,
+      ..._designs.where((item) => item.id != stamped.id),
+    ];
+    notifyListeners();
+    await _designService.saveDesigns(_designs);
+    if (_sqliteActive && _sqliteDatabase != null) {
+      await _sqliteDatabase!.upsertDesign(stamped);
+    }
+  }
+
+  Future<JewelleryDesign> duplicateDesign(JewelleryDesign source) async {
+    final now = DateTime.now();
+    final copy = source.copyWith(
+      id: 'design_${now.microsecondsSinceEpoch}',
+      name: '${source.name} (Copy)',
+      createdAt: now,
+      updatedAt: now,
+    );
+    await addDesign(copy);
+    return copy;
   }
 
   Future<void> deleteDesign(String id) async {

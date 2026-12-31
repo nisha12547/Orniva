@@ -7,3 +7,7 @@ git_commit_-m_[RSHIFT]'[LSHIFT]Implemented_design_studio_interface[RSHIFT]'
 git_push
 [LSHIFT]Prompt_18_-_[LSHIFT]Interactive_[LSHIFT]Design_[LSHIFT]Editory[BACKSPACE][RSHIFT]
 [LSHIFT]Allow_users_to_add,_remove,_resize,_reposition_and_customise_jewl[BACKSPACE]ellery_components._[LSHIFT]Implement_undo_[BACKSPACE],_e[BACKSPACE]redo,_resr_ad[BACKSPACE]nd_[BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE]et_and_remoc[BACKSPACE]ve_acto[BACKSPACE]ions._[LSHIFT]Support_touch_interactions_and_responsive_layouts._[LSHIFT]Use_[LSHIFT]Flutter_widgets_and_[LSHIFT]Custom[LSHIFT]Painter_where_appropriate.gir[BACKSPACE]t_add_.\[BACKSPACE]
+git_commit_-m_[RSHIFT]'[LSHIFT]Implemeneted_jewellery_customisation[RSHIFT]'
+git_push
+[LSHIFT]Prompt_19_-_[LSHIFT]Save_and_[LSHIFT]N[BACKSPACE][LSHIFT]Manage_designs[RSHIFT]
+[LSHIFT]U[BACKSPACE][LSHIFT]Implement_local_jewellery_design_storage_using_[LSHIFT]A[BACKSPACE][LSHIFT]SQLite._[LSHIFT]Allow_users_to_ma[BACKSPACE][BACKSPACE]name_and_d[BACKSPACE]save_designs._[LSHIFT]Create_a_[LSHIFT]My_[LSHIFT]Designs_acree[BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE]screen_where_users_can_view,_reopen_[BACKSPACE],_edit_[BACKSPACE],_dul[BACKSPACE]plice_and_delete_saved_designs._[LSHIFT]Preserve_all_customisation_details_after_restarting_the_apllication._[LSHIFT]No_backend.git_add_.

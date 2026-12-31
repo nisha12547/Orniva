@@ -13,11 +13,17 @@ import '../widgets/orniva_info_card.dart';
 import '../widgets/orniva_page_container.dart';
 import '../widgets/orniva_section_header.dart';
 import 'design_editor_screen.dart';
+import 'my_designs_screen.dart';
 
 /// Interactive Jewellery Design Studio with live preview reflecting every
 /// metal, stone, bead, pendant, pattern, and decorative element selection.
 class DesignScreen extends StatefulWidget {
-  const DesignScreen({super.key});
+  const DesignScreen({
+    super.key,
+    this.editingDesign,
+  });
+
+  final JewelleryDesign? editingDesign;
 
   @override
   State<DesignScreen> createState() => _DesignScreenState();
@@ -38,6 +44,27 @@ class _DesignScreenState extends State<DesignScreen> {
   Set<String> _decorations = {'Sparkles'};
   String _motif = JewelleryOptions.motifs.first;
   String? _selectedTemplateId;
+
+  bool get _isEditing => widget.editingDesign != null;
+
+  @override
+  void initState() {
+    super.initState();
+    final existing = widget.editingDesign;
+    if (existing != null) {
+      _nameController.text = existing.name;
+      _notesController.text = existing.notes;
+      _pieceType = existing.pieceType;
+      _craftStyle = existing.craftStyle;
+      _metalId = existing.metalId;
+      _gemstoneId = existing.gemstoneId;
+      _beadId = existing.beadId;
+      _pendant = existing.pendant;
+      _pattern = existing.pattern;
+      _decorations = Set<String>.from(existing.decorations);
+      _motif = existing.motif;
+    }
+  }
 
   @override
   void dispose() {
@@ -112,32 +139,46 @@ class _DesignScreenState extends State<DesignScreen> {
   Future<void> _saveDesign(OrnivaProvider provider) async {
     if (!(_formKey.currentState?.validate() ?? false)) return;
 
-    final specSummary =
-        'Beads: ${_currentBead.label}, Pendant: $_pendant, Pattern: $_pattern, Decor: ${_decorations.isEmpty ? "None" : _decorations.join(", ")}';
-    final userNotes = _notesController.text.trim();
-
+    final now = DateTime.now();
+    final existing = widget.editingDesign;
     final design = JewelleryDesign(
-      id: 'design_${DateTime.now().microsecondsSinceEpoch}',
+      id: existing?.id ?? 'design_${now.microsecondsSinceEpoch}',
       name: _nameController.text.trim(),
       pieceType: _pieceType,
       craftStyle: _craftStyle,
       metalId: _metalId,
       gemstoneId: _gemstoneId,
+      beadId: _beadId,
+      pendant: _pendant,
+      pattern: _pattern,
+      decorations: _decorations.toList()..sort(),
       motif: _motif,
-      notes: userNotes.isEmpty ? specSummary : '$userNotes\n$specSummary',
-      createdAt: DateTime.now(),
+      notes: _notesController.text.trim(),
+      createdAt: existing?.createdAt ?? now,
+      updatedAt: now,
     );
 
-    await provider.addDesign(design);
+    if (existing != null) {
+      await provider.updateDesign(design);
+    } else {
+      await provider.addDesign(design);
+    }
     if (!mounted) return;
 
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(
         SnackBar(
-          content: Text('"${design.name}" saved to Saved Collection → Designs'),
+          content: Text(
+            existing != null
+                ? 'Updated "${design.name}" in My Designs'
+                : '"${design.name}" saved to Saved Collection → Designs',
+          ),
         ),
       );
+    if (existing != null) {
+      Navigator.of(context).pop();
+    }
   }
 
   @override
@@ -149,8 +190,20 @@ class _DesignScreenState extends State<DesignScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Design Studio'),
+        title: Text(_isEditing ? 'Edit Design' : 'Design Studio'),
         actions: [
+          if (!_isEditing)
+            IconButton(
+              tooltip: 'My Designs',
+              onPressed: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const MyDesignsScreen(),
+                  ),
+                );
+              },
+              icon: const Icon(Icons.folder_special_outlined),
+            ),
           TextButton.icon(
             onPressed: _resetStudio,
             icon: const Icon(Icons.refresh_rounded, size: 18),
@@ -482,8 +535,11 @@ class _DesignScreenState extends State<DesignScreen> {
                   width: double.infinity,
                   child: FilledButton.icon(
                     onPressed: () => _saveDesign(provider),
-                    icon: const Icon(Icons.bookmark_add_outlined, size: 18),
-                    label: const Text('Save design offline'),
+                    icon: Icon(
+                      _isEditing ? Icons.save_outlined : Icons.bookmark_add_outlined,
+                      size: 18,
+                    ),
+                    label: Text(_isEditing ? 'Save changes' : 'Save design offline'),
                   ),
                 ),
                 const SizedBox(height: AppSpacing.xxl),

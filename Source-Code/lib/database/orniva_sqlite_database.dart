@@ -14,7 +14,7 @@ class OrnivaSqliteDatabase {
   });
 
   static const String defaultDbName = 'orniva_jewellery.db';
-  static const int schemaVersion = 2;
+  static const int schemaVersion = 3;
   static const String jewelleryTable = 'jewellery_items';
   static const String designsTable = 'saved_designs';
 
@@ -37,6 +37,21 @@ class OrnivaSqliteDatabase {
       onUpgrade: (db, oldVersion, newVersion) async {
         if (oldVersion < 2) {
           await seedCatalog(db, LearningService.featuredPieces);
+        }
+        if (oldVersion < 3) {
+          for (final stmt in const [
+            "ALTER TABLE $designsTable ADD COLUMN bead_id TEXT NOT NULL DEFAULT 'pearl'",
+            "ALTER TABLE $designsTable ADD COLUMN pendant TEXT NOT NULL DEFAULT 'Lotus Drop'",
+            "ALTER TABLE $designsTable ADD COLUMN pattern TEXT NOT NULL DEFAULT 'Smooth'",
+            "ALTER TABLE $designsTable ADD COLUMN decorations_json TEXT NOT NULL DEFAULT '[\"Sparkles\"]'",
+            "ALTER TABLE $designsTable ADD COLUMN updated_at TEXT NOT NULL DEFAULT ''",
+          ]) {
+            try {
+              await db.execute(stmt);
+            } catch (_) {
+              // Column already exists.
+            }
+          }
         }
       },
     );
@@ -76,9 +91,14 @@ class OrnivaSqliteDatabase {
         craft_style TEXT NOT NULL,
         metal_id TEXT NOT NULL,
         gemstone_id TEXT NOT NULL,
+        bead_id TEXT NOT NULL DEFAULT 'pearl',
+        pendant TEXT NOT NULL DEFAULT 'Lotus Drop',
+        pattern TEXT NOT NULL DEFAULT 'Smooth',
+        decorations_json TEXT NOT NULL DEFAULT '["Sparkles"]',
         motif TEXT NOT NULL,
         notes TEXT NOT NULL,
-        created_at TEXT NOT NULL
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL
       )
     ''');
   }
@@ -185,40 +205,15 @@ class OrnivaSqliteDatabase {
 
   Future<List<JewelleryDesign>> getAllDesigns() async {
     final db = await database;
-    final rows = await db.query(designsTable, orderBy: 'created_at DESC');
-    return rows
-        .map(
-          (row) => JewelleryDesign(
-            id: row['id'] as String? ?? '',
-            name: row['name'] as String? ?? 'Untitled Design',
-            pieceType: row['piece_type'] as String? ?? 'Necklace',
-            craftStyle: row['craft_style'] as String? ?? 'Kundan',
-            metalId: row['metal_id'] as String? ?? 'gold_22k',
-            gemstoneId: row['gemstone_id'] as String? ?? 'ruby',
-            motif: row['motif'] as String? ?? 'Lotus',
-            notes: row['notes'] as String? ?? '',
-            createdAt: DateTime.tryParse(row['created_at'] as String? ?? '') ??
-                DateTime.now(),
-          ),
-        )
-        .toList();
+    final rows = await db.query(designsTable, orderBy: 'updated_at DESC, created_at DESC');
+    return rows.map(JewelleryDesign.fromSqlMap).toList();
   }
 
   Future<void> upsertDesign(JewelleryDesign design) async {
     final db = await database;
     await db.insert(
       designsTable,
-      {
-        'id': design.id,
-        'name': design.name,
-        'piece_type': design.pieceType,
-        'craft_style': design.craftStyle,
-        'metal_id': design.metalId,
-        'gemstone_id': design.gemstoneId,
-        'motif': design.motif,
-        'notes': design.notes,
-        'created_at': design.createdAt.toIso8601String(),
-      },
+      design.toSqlMap(),
       conflictAlgorithm: ConflictAlgorithm.replace,
     );
   }

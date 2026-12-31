@@ -9,7 +9,9 @@ import '../widgets/jewellery_photo.dart';
 import '../widgets/orniva_empty_state.dart';
 import '../widgets/orniva_info_card.dart';
 import '../widgets/orniva_page_container.dart';
+import 'design_screen.dart';
 import 'jewellery_detail_screen.dart';
+import 'my_designs_screen.dart';
 
 /// Displays saved heritage pieces and custom designs stored offline on device.
 class SavedScreen extends StatelessWidget {
@@ -37,6 +39,19 @@ class SavedScreen extends StatelessWidget {
       child: Scaffold(
         appBar: AppBar(
           title: const Text('Saved Collection'),
+          actions: [
+            IconButton(
+              tooltip: 'My Designs',
+              onPressed: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const MyDesignsScreen(),
+                  ),
+                );
+              },
+              icon: const Icon(Icons.folder_special_outlined),
+            ),
+          ],
           bottom: TabBar(
             labelColor: colors.primary,
             unselectedLabelColor: colors.onSurfaceVariant,
@@ -138,7 +153,7 @@ class SavedScreen extends StatelessWidget {
                 ),
               ),
 
-            // Tab 2: Custom designs from Design Studio
+            // Tab 2: Custom designs from Design Studio (with edit, duplicate, delete)
             if (provider.designs.isEmpty)
               OrnivaPageContainer(
                 child: OrnivaEmptyState(
@@ -155,44 +170,72 @@ class SavedScreen extends StatelessWidget {
                 padding: const EdgeInsets.fromLTRB(0, AppSpacing.lg, 0, AppSpacing.xxxl),
                 child: OrnivaPageContainer(
                   child: Column(
-                    children: provider.designs.map((design) {
-                      return Padding(
-                        padding: const EdgeInsets.only(bottom: AppSpacing.md),
-                        child: OrnivaInfoCard(
-                          child: Row(
-                            children: [
-                              Container(
-                                width: 48,
-                                height: 48,
-                                decoration: BoxDecoration(
-                                  color: colors.secondaryContainer,
-                                  borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
+                    children: [
+                      SizedBox(
+                        width: double.infinity,
+                        child: OutlinedButton.icon(
+                          onPressed: () {
+                            Navigator.of(context).push(
+                              MaterialPageRoute<void>(
+                                builder: (_) => const MyDesignsScreen(),
+                              ),
+                            );
+                          },
+                          icon: const Icon(Icons.folder_special_outlined, size: 18),
+                          label: const Text('Manage all in My Designs'),
+                        ),
+                      ),
+                      const SizedBox(height: AppSpacing.md),
+                      for (final design in provider.designs)
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: AppSpacing.md),
+                          child: OrnivaInfoCard(
+                            onTap: () {
+                              Navigator.of(context).push(
+                                MaterialPageRoute<void>(
+                                  builder: (_) => DesignScreen(editingDesign: design),
                                 ),
-                                child: Icon(Icons.auto_awesome_rounded, color: colors.primary),
-                              ),
-                              const SizedBox(width: AppSpacing.md),
-                              Expanded(
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(design.name, style: textTheme.titleMedium),
-                                    Text(
-                                      '${design.craftStyle} • ${design.pieceType} • ${AppFormatters.shortDate(design.createdAt)}',
-                                      style: textTheme.bodySmall,
-                                    ),
-                                  ],
+                              );
+                            },
+                            child: Row(
+                              children: [
+                                Container(
+                                  width: 48,
+                                  height: 48,
+                                  decoration: BoxDecoration(
+                                    color: colors.secondaryContainer,
+                                    borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
+                                  ),
+                                  child: Icon(Icons.auto_awesome_rounded, color: colors.primary),
                                 ),
-                              ),
-                              IconButton(
-                                tooltip: 'Delete design',
-                                onPressed: () => provider.deleteDesign(design.id),
-                                icon: Icon(Icons.delete_outline_rounded, color: colors.error),
-                              ),
-                            ],
+                                const SizedBox(width: AppSpacing.md),
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      Text(design.name, style: textTheme.titleMedium),
+                                      Text(
+                                        '${design.craftStyle} • ${design.pieceType} • ${AppFormatters.shortDate(design.updatedAt)}',
+                                        style: textTheme.bodySmall,
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                IconButton(
+                                  tooltip: 'Duplicate design',
+                                  onPressed: () => provider.duplicateDesign(design),
+                                  icon: const Icon(Icons.copy_outlined, size: 18),
+                                ),
+                                IconButton(
+                                  tooltip: 'Delete design',
+                                  onPressed: () => provider.deleteDesign(design.id),
+                                  icon: Icon(Icons.delete_outline_rounded, color: colors.error),
+                                ),
+                              ],
+                            ),
                           ),
                         ),
-                      );
-                    }).toList(),
+                    ],
                   ),
                 ),
               ),
