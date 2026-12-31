@@ -78,6 +78,6 @@ void main() {
     await tester.tap(find.text('Design similar'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Create custom jewellery concepts'), findsOneWidget);
+    expect(find.text('LIVE PREVIEW'), findsOneWidget);
   });
 }

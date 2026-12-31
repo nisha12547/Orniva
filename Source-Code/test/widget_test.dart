@@ -99,7 +99,7 @@ void main() {
 
     await tester.tap(find.text('Design Studio'));
     await tester.pumpAndSettle();
-    expect(find.text('Create custom jewellery concepts'), findsOneWidget);
+    expect(find.text('LIVE PREVIEW'), findsOneWidget);
 
     await tester.tap(find.text('Saved'));
     await tester.pumpAndSettle();

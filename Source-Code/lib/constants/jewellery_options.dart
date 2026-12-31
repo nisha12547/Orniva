@@ -64,8 +64,10 @@ abstract final class JewelleryOptions {
     'Choker',
     'Jhumka Earrings',
     'Bangle',
-    'Maang Tikka',
     'Ring',
+    'Anklet',
+    'Waist Belt',
+    'Maang Tikka',
   ];
 
   static const List<String> motifs = [
