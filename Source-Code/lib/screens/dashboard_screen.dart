@@ -150,7 +150,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 onChanged: (value) => setState(() => _searchQuery = value),
                 textInputAction: TextInputAction.search,
                 decoration: InputDecoration(
-                  hintText: 'Search Kundan, Temple, region or gemstone...',
+                  hintText: 'Search by name, category, region or material...',
                   prefixIcon: Icon(Icons.search_rounded, color: colors.primary),
                   suffixIcon: _searchQuery.isEmpty
                       ? null

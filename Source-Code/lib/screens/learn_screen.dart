@@ -4,6 +4,7 @@ import '../constants/app_colors.dart';
 import '../constants/app_spacing.dart';
 import '../constants/jewellery_options.dart';
 import '../models/jewellery_category.dart';
+import '../models/jewellery_filter.dart';
 import '../models/jewellery_piece.dart';
 import '../providers/orniva_provider.dart';
 import '../utils/formatters.dart';
@@ -13,7 +14,8 @@ import '../widgets/orniva_section_header.dart';
 import 'category_collection_screen.dart';
 import 'jewellery_detail_screen.dart';
 
-/// Explore screen showcasing traditional Indian jewellery with photos, filters, and detail navigation.
+/// Explore screen with local search, multi-facet filters, sorting, clear-all,
+/// empty-result guidance, and full detail navigation.
 class LearnScreen extends StatefulWidget {
   const LearnScreen({
     super.key,
@@ -28,9 +30,7 @@ class LearnScreen extends StatefulWidget {
 
 class _LearnScreenState extends State<LearnScreen> {
   final TextEditingController _searchController = TextEditingController();
-  String _searchQuery = '';
-  String _selectedCategory = 'All';
-  String _selectedRegion = 'All';
+  JewelleryFilter _filter = JewelleryFilter.empty;
 
   static final List<String> _categories = ['All', ...JewelleryOptions.craftStyles];
 
@@ -63,13 +63,28 @@ class _LearnScreenState extends State<LearnScreen> {
     );
   }
 
-  void _resetFilters() {
+  void _resetAll() {
     _searchController.clear();
-    setState(() {
-      _searchQuery = '';
-      _selectedCategory = 'All';
-      _selectedRegion = 'All';
-    });
+    setState(() => _filter = JewelleryFilter.empty);
+  }
+
+  Future<void> _openFilterSheet(OrnivaProvider provider) async {
+    final result = await showModalBottomSheet<JewelleryFilter>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (sheetContext) {
+        return _FilterBottomSheet(
+          initial: _filter,
+          categories: provider.jewelleryCategories,
+          craftStyles: _categories,
+          regions: ['All', ...provider.regionalCollections.map((r) => r.region)],
+        );
+      },
+    );
+    if (result != null) {
+      setState(() => _filter = result);
+    }
   }
 
   @override
@@ -83,17 +98,8 @@ class _LearnScreenState extends State<LearnScreen> {
       ...provider.regionalCollections.map((r) => r.region),
     ];
 
-    final filtered = provider
-        .searchPieces(_searchQuery, category: _selectedCategory)
-        .where(
-          (piece) =>
-              _selectedRegion == 'All' ||
-              piece.region.toLowerCase() == _selectedRegion.toLowerCase(),
-        )
-        .toList();
-
-    final hasFilters =
-        _searchQuery.trim().isNotEmpty || _selectedCategory != 'All' || _selectedRegion != 'All';
+    final filtered = provider.queryPieces(_filter);
+    final activeBadges = _buildActiveFilterChips(provider);
 
     return Scaffold(
       appBar: AppBar(
@@ -126,24 +132,94 @@ class _LearnScreenState extends State<LearnScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              // Local search bar
               TextField(
                 controller: _searchController,
-                onChanged: (value) => setState(() => _searchQuery = value),
+                onChanged: (value) => setState(
+                  () => _filter = _filter.copyWith(query: value),
+                ),
+                textInputAction: TextInputAction.search,
                 decoration: InputDecoration(
-                  hintText: 'Search jewellery, region or gemstone...',
+                  hintText: 'Search by name, category, region or material...',
                   prefixIcon: Icon(Icons.search_rounded, color: colors.primary),
-                  suffixIcon: _searchQuery.isEmpty
+                  suffixIcon: _filter.query.isEmpty
                       ? null
                       : IconButton(
                           tooltip: 'Clear search',
                           icon: const Icon(Icons.close_rounded),
                           onPressed: () {
                             _searchController.clear();
-                            setState(() => _searchQuery = '');
+                            setState(() => _filter = _filter.copyWith(query: ''));
                           },
                         ),
                 ),
               ),
+              const SizedBox(height: AppSpacing.md),
+
+              // Filter, Sort & Clear All controls
+              Wrap(
+                spacing: AppSpacing.sm,
+                runSpacing: AppSpacing.sm,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  OutlinedButton.icon(
+                    onPressed: () => _openFilterSheet(provider),
+                    icon: const Icon(Icons.tune_rounded, size: 18),
+                    label: Text(
+                      _filter.activeFilterCount > 0
+                          ? 'Filters (${_filter.activeFilterCount})'
+                          : 'Filters',
+                    ),
+                  ),
+                  PopupMenuButton<JewellerySort>(
+                    tooltip: 'Sort jewellery',
+                    initialValue: _filter.sort,
+                    onSelected: (sort) => setState(
+                      () => _filter = _filter.copyWith(sort: sort),
+                    ),
+                    itemBuilder: (_) => JewellerySort.values
+                        .map(
+                          (option) => PopupMenuItem(
+                            value: option,
+                            child: Row(
+                              children: [
+                                if (option == _filter.sort)
+                                  Icon(Icons.check_rounded, size: 16, color: colors.primary)
+                                else
+                                  const SizedBox(width: 16),
+                                const SizedBox(width: AppSpacing.sm),
+                                Text(option.label),
+                              ],
+                            ),
+                          ),
+                        )
+                        .toList(),
+                    child: IgnorePointer(
+                      child: OutlinedButton.icon(
+                        onPressed: () {},
+                        icon: const Icon(Icons.sort_rounded, size: 18),
+                        label: Text('Sort: ${_filter.sort.label}'),
+                      ),
+                    ),
+                  ),
+                  if (_filter.hasActiveFilters)
+                    TextButton.icon(
+                      onPressed: _resetAll,
+                      icon: const Icon(Icons.clear_all_rounded, size: 18),
+                      label: const Text('Clear all'),
+                    ),
+                ],
+              ),
+
+              if (activeBadges.isNotEmpty) ...[
+                const SizedBox(height: AppSpacing.sm),
+                Wrap(
+                  spacing: AppSpacing.sm,
+                  runSpacing: AppSpacing.xs,
+                  children: activeBadges,
+                ),
+              ],
+
               const SizedBox(height: AppSpacing.lg),
               const OrnivaSectionHeader(title: 'Browse by Jewellery Type'),
               const SizedBox(height: AppSpacing.sm),
@@ -165,8 +241,8 @@ class _LearnScreenState extends State<LearnScreen> {
               const SizedBox(height: AppSpacing.lg),
               OrnivaSectionHeader(
                 title: 'Categories',
-                actionLabel: hasFilters ? 'Reset filters' : null,
-                onAction: hasFilters ? _resetFilters : null,
+                actionLabel: _filter.hasActiveFilters ? 'Reset filters' : null,
+                onAction: _filter.hasActiveFilters ? _resetAll : null,
               ),
               const SizedBox(height: AppSpacing.sm),
               SingleChildScrollView(
@@ -176,9 +252,11 @@ class _LearnScreenState extends State<LearnScreen> {
                     return Padding(
                       padding: const EdgeInsets.only(right: AppSpacing.sm),
                       child: FilterChip(
-                        selected: _selectedCategory == category,
+                        selected: _filter.craftCategory == category,
                         label: Text(category),
-                        onSelected: (_) => setState(() => _selectedCategory = category),
+                        onSelected: (_) => setState(
+                          () => _filter = _filter.copyWith(craftCategory: category),
+                        ),
                       ),
                     );
                   }).toList(),
@@ -189,7 +267,7 @@ class _LearnScreenState extends State<LearnScreen> {
                 scrollDirection: Axis.horizontal,
                 child: Row(
                   children: regionOptions.map((region) {
-                    final selected = _selectedRegion == region;
+                    final selected = _filter.region == region;
                     return Padding(
                       padding: const EdgeInsets.only(right: AppSpacing.sm),
                       child: ChoiceChip(
@@ -204,7 +282,9 @@ class _LearnScreenState extends State<LearnScreen> {
                                     ? colors.onSecondaryContainer
                                     : colors.onSurfaceVariant,
                               ),
-                        onSelected: (_) => setState(() => _selectedRegion = region),
+                        onSelected: (_) => setState(
+                          () => _filter = _filter.copyWith(region: region),
+                        ),
                       ),
                     );
                   }).toList(),
@@ -218,19 +298,29 @@ class _LearnScreenState extends State<LearnScreen> {
                     child: Center(
                       child: Column(
                         children: [
-                          Icon(Icons.search_off_rounded, size: 36, color: colors.onSurfaceVariant),
+                          Icon(
+                            Icons.search_off_rounded,
+                            size: 40,
+                            color: colors.onSurfaceVariant,
+                          ),
                           const SizedBox(height: AppSpacing.sm),
-                          Text('No jewellery found', style: textTheme.titleMedium),
-                          const SizedBox(height: 4),
                           Text(
-                            'Try another search term, category, or region.',
+                            'No matching jewellery found',
+                            style: textTheme.titleMedium,
+                          ),
+                          const SizedBox(height: 6),
+                          Text(
+                            _filter.query.trim().isNotEmpty
+                                ? 'No items matched "${_filter.query.trim()}" with your selected filters. Try broadening your search or clearing filters.'
+                                : 'No items match the current combination of filters. Try removing a filter or resetting all.',
                             style: textTheme.bodySmall,
                             textAlign: TextAlign.center,
                           ),
-                          const SizedBox(height: AppSpacing.md),
-                          OutlinedButton(
-                            onPressed: _resetFilters,
-                            child: const Text('Reset filters'),
+                          const SizedBox(height: AppSpacing.lg),
+                          FilledButton.icon(
+                            onPressed: _resetAll,
+                            icon: const Icon(Icons.clear_all_rounded, size: 18),
+                            label: const Text('Clear all filters'),
                           ),
                         ],
                       ),
@@ -261,6 +351,186 @@ class _LearnScreenState extends State<LearnScreen> {
                 ),
             ],
           ),
+        ),
+      ),
+    );
+  }
+
+  List<Widget> _buildActiveFilterChips(OrnivaProvider provider) {
+    final chips = <Widget>[];
+    if (_filter.categoryId != 'All') {
+      final label = provider.jewelleryCategories
+          .where((c) => c.id == _filter.categoryId)
+          .map((c) => c.name)
+          .firstOrNull ??
+          _filter.categoryId;
+      chips.add(
+        InputChip(
+          label: Text('Type: $label'),
+          onDeleted: () => setState(() => _filter = _filter.copyWith(categoryId: 'All')),
+        ),
+      );
+    }
+    if (_filter.craftCategory != 'All') {
+      chips.add(
+        InputChip(
+          label: Text('Craft: ${_filter.craftCategory}'),
+          onDeleted: () =>
+              setState(() => _filter = _filter.copyWith(craftCategory: 'All')),
+        ),
+      );
+    }
+    if (_filter.region != 'All') {
+      chips.add(
+        InputChip(
+          label: Text('Region: ${_filter.region}'),
+          onDeleted: () => setState(() => _filter = _filter.copyWith(region: 'All')),
+        ),
+      );
+    }
+    if (_filter.material != 'All') {
+      chips.add(
+        InputChip(
+          label: Text('Material: ${_filter.material}'),
+          onDeleted: () => setState(() => _filter = _filter.copyWith(material: 'All')),
+        ),
+      );
+    }
+    return chips;
+  }
+}
+
+class _FilterBottomSheet extends StatefulWidget {
+  const _FilterBottomSheet({
+    required this.initial,
+    required this.categories,
+    required this.craftStyles,
+    required this.regions,
+  });
+
+  final JewelleryFilter initial;
+  final List<JewelleryCategory> categories;
+  final List<String> craftStyles;
+  final List<String> regions;
+
+  @override
+  State<_FilterBottomSheet> createState() => _FilterBottomSheetState();
+}
+
+class _FilterBottomSheetState extends State<_FilterBottomSheet> {
+  late JewelleryFilter _draft;
+
+  @override
+  void initState() {
+    super.initState();
+    _draft = widget.initial;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+
+    return SafeArea(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(
+          AppSpacing.xl,
+          AppSpacing.sm,
+          AppSpacing.xl,
+          AppSpacing.xxl,
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Row(
+              children: [
+                Expanded(
+                  child: Text('Filter Jewellery', style: textTheme.headlineSmall),
+                ),
+                TextButton(
+                  onPressed: () => setState(
+                    () => _draft = JewelleryFilter(query: _draft.query),
+                  ),
+                  child: const Text('Clear all'),
+                ),
+              ],
+            ),
+            const SizedBox(height: AppSpacing.md),
+            Text('Jewellery Type', style: textTheme.titleSmall),
+            const SizedBox(height: AppSpacing.sm),
+            Wrap(
+              spacing: AppSpacing.sm,
+              runSpacing: AppSpacing.sm,
+              children: [
+                ChoiceChip(
+                  label: const Text('All'),
+                  selected: _draft.categoryId == 'All',
+                  onSelected: (_) =>
+                      setState(() => _draft = _draft.copyWith(categoryId: 'All')),
+                ),
+                for (final cat in widget.categories)
+                  ChoiceChip(
+                    label: Text(cat.name),
+                    selected: _draft.categoryId == cat.id,
+                    onSelected: (_) =>
+                        setState(() => _draft = _draft.copyWith(categoryId: cat.id)),
+                  ),
+              ],
+            ),
+            const SizedBox(height: AppSpacing.lg),
+            Text('Craft Style', style: textTheme.titleSmall),
+            const SizedBox(height: AppSpacing.sm),
+            Wrap(
+              spacing: AppSpacing.sm,
+              runSpacing: AppSpacing.sm,
+              children: widget.craftStyles.map((style) {
+                return ChoiceChip(
+                  label: Text(style),
+                  selected: _draft.craftCategory == style,
+                  onSelected: (_) =>
+                      setState(() => _draft = _draft.copyWith(craftCategory: style)),
+                );
+              }).toList(),
+            ),
+            const SizedBox(height: AppSpacing.lg),
+            Text('Region', style: textTheme.titleSmall),
+            const SizedBox(height: AppSpacing.sm),
+            Wrap(
+              spacing: AppSpacing.sm,
+              runSpacing: AppSpacing.sm,
+              children: widget.regions.map((region) {
+                return ChoiceChip(
+                  label: Text(region),
+                  selected: _draft.region == region,
+                  onSelected: (_) =>
+                      setState(() => _draft = _draft.copyWith(region: region)),
+                );
+              }).toList(),
+            ),
+            const SizedBox(height: AppSpacing.lg),
+            Text('Material', style: textTheme.titleSmall),
+            const SizedBox(height: AppSpacing.sm),
+            Wrap(
+              spacing: AppSpacing.sm,
+              runSpacing: AppSpacing.sm,
+              children: JewelleryFilter.materialKeywords.map((material) {
+                return ChoiceChip(
+                  label: Text(material),
+                  selected: _draft.material == material,
+                  onSelected: (_) =>
+                      setState(() => _draft = _draft.copyWith(material: material)),
+                );
+              }).toList(),
+            ),
+            const SizedBox(height: AppSpacing.xxl),
+            SizedBox(
+              width: double.infinity,
+              child: FilledButton(
+                onPressed: () => Navigator.of(context).pop(_draft),
+                child: const Text('Apply filters'),
+              ),
+            ),
+          ],
         ),
       ),
     );

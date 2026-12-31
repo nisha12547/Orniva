@@ -55,3 +55,11 @@ git_commit_-m_[RSHIFT]'[LSHIFT]Implemented_jewellery_detaik[BACKSPACE]ls[RSHIFT]
 git_push
 [LSHIFT]Prompt_14_-_[LSHIFT]Jewellery_[LSHIFT]Images[RSHIFT]
 [LSHIFT]Add_genuine_[BACKSPACE],_high-quality_traditiona_[LSHIFT]Indian_jewellery_photographs_throughoy[BACKSPACE]ut_the_eni[BACKSPACE]tire_application,_inclufd[BACKSPACE][BACKSPACE]ding_[LSHIFT]Home,_[LSHIFT]Explore,_[LSHIFT]Categories,_[LSHIFT]Regional_collections,_[LSHIFT]Jewellery_dey[BACKSPACE]tails,_[LSHIFT]scaed_[BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE]aved_collections[BACKSPACE]_and_[LSHIFT]S[BACKSPACE][LSHIFT]Design_[LSHIFT]Studio._[LSHIFT]Eb[BACKSPACE]nsure_ecery_jewellery_item_has_a_relevant_images_without_balck_spaces_or_broken_images[BACKSPACE]_icons._[LSHIFT]Use_different_phoo[BACKSPACE]tographs_for_differenr_jewellery_items._[LSHIFT]Store_images_locally_in_the_assets/images_folder_wherever_possible,_confif[BACKSPACE]gure_pubspec.yaml_correctly_and_provide_suitable_fallback_images._[LSHIFT]Ensure_images_work_offline._[LSHIFT]Do_j[BACKSPACE]not_use_[LSHIFT]Ai[BACKSPACE][LSHIFT]I-generatef[BACKSPACE]d_umag[BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE]images_or_modify_existing_functionality.git_add_.
+git_commit_-m_[RSHIFT]'[LSHIFT]Implemented_regional_collections[RSHIFT]'
+git_push
+[LSHIFT]Prompt_14[BACKSPACE]5_-_[LSHIFT]Search_and_[LSHIFT]Filters[RSHIFT]
+[LSHIFT]Implemant[BACKSPACE][BACKSPACE][BACKSPACE]ent_funs[BACKSPACE]ctional_jewellery_ser[BACKSPACE]arch_by_names[BACKSPACE],_category,_ref[BACKSPACE]gion_and_material._[LSHIFT]Add_filters,_d[BACKSPACE]sorting,_clear-all_functionality_and_empty-result_mea[BACKSPACE]ssags[BACKSPACE]es._[LSHIFT]Perform_searching_locally_without_backend_[LSHIFT]APIs.git_add_.
+go[BACKSPACE]it_commit_-m_[RSHIFT]'[LSHIFT]Implemented_images[RSHIFT]'
+git_push
+[LSHIFT]Prompt_16_-_[LSHIFT]Design_studio_interface[RSHIFT]
+[LSHIFT]Create_a_dedicated_[LSHIFT]Jewellery_[LSHIFT]S[BACKSPACE][LSHIFT]Design_[LSHIFT]Stui[BACKSPACE]dio_with_an_attractive_interface.[LSHIFT]_[LSHIFT]Allow_users_to_select_necj[BACKSPACE]klaces,_earrings,_rings,_bangles_and_other_jewellery_types._[LSHIFT]Display_ready-made_base_designs_and_a_live_preview__ares[BACKSPACE]a.git_a

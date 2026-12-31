@@ -6,6 +6,7 @@ import '../database/orniva_sqlite_database.dart';
 import '../models/jewellery_category.dart';
 import '../models/jewellery_craft.dart';
 import '../models/jewellery_design.dart';
+import '../models/jewellery_filter.dart';
 import '../models/jewellery_piece.dart';
 import '../services/design_service.dart';
 import '../services/learning_service.dart';
@@ -62,28 +63,14 @@ class OrnivaProvider extends ChangeNotifier {
       .whereType<JewelleryPiece>()
       .toList();
 
-  List<JewelleryPiece> searchPieces(String query, {String? category}) {
-    final normalized = query.trim().toLowerCase();
-    return _catalogPieces.where((piece) {
-      final matchesCategory = category == null ||
-          category == 'All' ||
-          piece.category.toLowerCase() == category.toLowerCase();
-      if (!matchesCategory) return false;
-      if (normalized.isEmpty) return true;
-      return piece.name.toLowerCase().contains(normalized) ||
-          piece.region.toLowerCase().contains(normalized) ||
-          piece.origin.toLowerCase().contains(normalized) ||
-          piece.material.toLowerCase().contains(normalized) ||
-          piece.history.toLowerCase().contains(normalized) ||
-          piece.culturalSignificance.toLowerCase().contains(normalized) ||
-          piece.traditionalUsage.toLowerCase().contains(normalized) ||
-          piece.category.toLowerCase().contains(normalized) ||
-          piece.categoryId.toLowerCase().contains(normalized) ||
-          piece.metalLabel.toLowerCase().contains(normalized) ||
-          piece.gemstoneLabel.toLowerCase().contains(normalized) ||
-          piece.description.toLowerCase().contains(normalized);
-    }).toList();
-  }
+  List<JewelleryPiece> queryPieces(JewelleryFilter filter) =>
+      filter.apply(_catalogPieces);
+
+  List<JewelleryPiece> searchPieces(String query, {String? category}) =>
+      JewelleryFilter(
+        query: query,
+        craftCategory: category ?? 'All',
+      ).apply(_catalogPieces);
 
   List<JewelleryPiece> piecesForRegion(String region) {
     final target = region.toLowerCase();
