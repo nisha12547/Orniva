@@ -66,4 +66,12 @@ class DesignService {
   Future<void> saveOnboardingCompleted(bool completed) async {
     await _database.writeBool(AppConstants.onboardingCompletedKey, completed);
   }
+
+  Future<List<String>> loadRecentlyViewed() async {
+    return _database.readStringList(AppConstants.recentlyViewedKey);
+  }
+
+  Future<void> saveRecentlyViewed(List<String> pieceIds) async {
+    await _database.writeStringList(AppConstants.recentlyViewedKey, pieceIds);
+  }
 }

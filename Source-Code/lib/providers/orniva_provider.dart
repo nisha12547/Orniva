@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../database/local_database.dart';
 import '../models/jewellery_craft.dart';
 import '../models/jewellery_design.dart';
+import '../models/jewellery_piece.dart';
 import '../services/design_service.dart';
 import '../services/learning_service.dart';
 
@@ -24,15 +25,31 @@ class OrnivaProvider extends ChangeNotifier {
   Set<String> _bookmarks = {};
   Set<String> _completedModules = {};
   Map<String, int> _quizScores = {};
+  List<String> _recentlyViewedIds = [];
 
   bool get isInitialized => _isInitialized;
   bool get hasCompletedOnboarding => _hasCompletedOnboarding;
   ThemeMode get themeMode => _themeMode;
   List<JewelleryCraft> get crafts => _learningService.getAllCrafts();
+  List<JewelleryPiece> get featuredPieces => _learningService.getFeaturedPieces();
+  List<RegionalCollection> get regionalCollections =>
+      _learningService.getRegionalCollections();
   List<JewelleryDesign> get designs => List.unmodifiable(_designs);
   Set<String> get bookmarks => Set.unmodifiable(_bookmarks);
   Set<String> get completedModules => Set.unmodifiable(_completedModules);
   Map<String, int> get quizScores => Map.unmodifiable(_quizScores);
+  List<String> get recentlyViewedIds => List.unmodifiable(_recentlyViewedIds);
+
+  List<JewelleryPiece> get recentlyViewedPieces => _recentlyViewedIds
+      .map(_learningService.findPieceById)
+      .whereType<JewelleryPiece>()
+      .toList();
+
+  List<JewelleryPiece> searchPieces(String query, {String? category}) =>
+      _learningService.searchPieces(query, category: category);
+
+  List<JewelleryPiece> piecesForRegion(String region) =>
+      _learningService.getPiecesByRegion(region);
 
   Future<void> initialize() async {
     if (_isInitialized) return;
@@ -40,6 +57,7 @@ class OrnivaProvider extends ChangeNotifier {
     _bookmarks = await _designService.loadBookmarks();
     _completedModules = await _designService.loadCompletedModules();
     _quizScores = await _designService.loadQuizScores();
+    _recentlyViewedIds = await _designService.loadRecentlyViewed();
     final savedTheme = await _designService.loadThemeModeName();
     _themeMode = _parseThemeMode(savedTheme);
     _hasCompletedOnboarding = await _designService.loadOnboardingCompleted();
@@ -92,6 +110,22 @@ class OrnivaProvider extends ChangeNotifier {
       notifyListeners();
       await _designService.saveCompletedModules(_completedModules);
     }
+  }
+
+  Future<void> markPieceViewed(String pieceId) async {
+    _recentlyViewedIds = [
+      pieceId,
+      ..._recentlyViewedIds.where((id) => id != pieceId),
+    ].take(6).toList();
+    notifyListeners();
+    await _designService.saveRecentlyViewed(_recentlyViewedIds);
+  }
+
+  Future<void> clearRecentlyViewed() async {
+    if (_recentlyViewedIds.isEmpty) return;
+    _recentlyViewedIds = [];
+    notifyListeners();
+    await _designService.saveRecentlyViewed(_recentlyViewedIds);
   }
 
   Future<void> recordQuizScore(String quizId, int score) async {

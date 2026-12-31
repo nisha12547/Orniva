@@ -11,4 +11,5 @@ abstract final class AppConstants {
   static const String quizScoresKey = 'orniva_quiz_scores_v1';
   static const String themeModeKey = 'orniva_theme_mode_v1';
   static const String onboardingCompletedKey = 'orniva_onboarding_completed_v1';
+  static const String recentlyViewedKey = 'orniva_recently_viewed_v1';
 }

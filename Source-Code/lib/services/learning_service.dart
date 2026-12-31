@@ -1,7 +1,10 @@
+import 'package:material_ui/material_ui.dart';
+
 import '../models/jewellery_craft.dart';
+import '../models/jewellery_piece.dart';
 import '../models/quiz_question.dart';
 
-/// Offline catalog of traditional jewellery learning content and quizzes.
+/// Offline catalog of traditional jewellery learning content, pieces, and quizzes.
 class LearningService {
   const LearningService();
 
@@ -52,6 +55,128 @@ class LearningService {
     ),
   ];
 
+  static const List<JewelleryPiece> featuredPieces = [
+    JewelleryPiece(
+      id: 'jaipur_kundan_haar',
+      name: 'Jaipur Kundan Bridal Haar',
+      craftId: 'kundan',
+      category: 'Kundan',
+      region: 'Rajasthan',
+      era: 'Mughal Era',
+      metalLabel: '24K Gold Foil',
+      gemstoneLabel: 'Uncut Polki',
+      description:
+          'A regal layered necklace crafted with hand-shaped gold frames filled with natural lac and reversible floral Meenakari work on the back.',
+      accentColor: Color(0xFF7A1E2C),
+      icon: Icons.diamond_outlined,
+    ),
+    JewelleryPiece(
+      id: 'thanjavur_lakshmi_set',
+      name: 'Thanjavur Lakshmi Haram',
+      craftId: 'temple',
+      category: 'Temple',
+      region: 'Tamil Nadu',
+      era: 'Chola Tradition',
+      metalLabel: '22K Antique Gold',
+      gemstoneLabel: 'Kemp Ruby',
+      description:
+          'Sculpted heritage pendant and coin-chain necklace finished in rich geru antique tone with cabochon Kemp stones.',
+      accentColor: Color(0xFFB08427),
+      icon: Icons.temple_hindu_outlined,
+    ),
+    JewelleryPiece(
+      id: 'royal_meenakari_jhumka',
+      name: 'Royal Meenakari Jhumkas',
+      craftId: 'meenakari',
+      category: 'Meenakari',
+      region: 'Rajasthan',
+      era: '17th Century',
+      metalLabel: '22K Gold Base',
+      gemstoneLabel: 'Emerald & Pearl',
+      description:
+          'Bell-shaped earrings painted with kiln-fired crimson and peacock-green enamel, bordered with delicate Basra pearl drops.',
+      accentColor: Color(0xFF1E7B4F),
+      icon: Icons.flare_outlined,
+    ),
+    JewelleryPiece(
+      id: 'cuttack_tarakasi_choker',
+      name: 'Cuttack Tarakasi Choker',
+      craftId: 'filigree',
+      category: 'Filigree',
+      region: 'Odisha',
+      era: '15th Century',
+      metalLabel: '92.5% Silver Wire',
+      gemstoneLabel: 'Pearl Accents',
+      description:
+          'Airy handcrafted silver lacework formed from twisted micro-wires soldered into symmetrical lotus and paisley arches.',
+      accentColor: Color(0xFF5D6A75),
+      icon: Icons.grain_outlined,
+    ),
+    JewelleryPiece(
+      id: 'kutch_tribal_hansli',
+      name: 'Kutch Oxidised Hansli',
+      craftId: 'kundan',
+      category: 'Antique Tribal',
+      region: 'Gujarat',
+      era: 'Folk Heritage',
+      metalLabel: 'Oxidised Silver',
+      gemstoneLabel: 'Firoza Turquoise',
+      description:
+          'Bold sculpted collar torque inspired by desert folk motifs, inlaid with vibrant turquoise cabochons and hammered beading.',
+      accentColor: Color(0xFF287C82),
+      icon: Icons.radio_button_checked_outlined,
+    ),
+    JewelleryPiece(
+      id: 'bikaneri_polki_tikka',
+      name: 'Bikaneri Polki Maang Tikka',
+      craftId: 'kundan',
+      category: 'Polki',
+      region: 'Gujarat',
+      era: 'Royal Court',
+      metalLabel: '24K Gold Foil',
+      gemstoneLabel: 'Uncut Polki',
+      description:
+          'Radiant forehead ornament uniting raw uncut diamonds with fine pearl-stringed chains and a crescent drop.',
+      accentColor: Color(0xFF8C4E2B),
+      icon: Icons.auto_awesome_outlined,
+    ),
+  ];
+
+  static const List<RegionalCollection> regionalCollections = [
+    RegionalCollection(
+      id: 'rajasthan',
+      region: 'Rajasthan',
+      tagline: 'Jaipur Kundan & Meenakari',
+      specialty: 'Royal enamelled bridal sets',
+      accentColor: Color(0xFF7A1E2C),
+      icon: Icons.fort_outlined,
+    ),
+    RegionalCollection(
+      id: 'tamil_nadu',
+      region: 'Tamil Nadu',
+      tagline: 'Thanjavur Temple Gold',
+      specialty: 'Sculpted deity & Kemp motifs',
+      accentColor: Color(0xFFB08427),
+      icon: Icons.temple_hindu_outlined,
+    ),
+    RegionalCollection(
+      id: 'odisha',
+      region: 'Odisha',
+      tagline: 'Cuttack Tarakasi',
+      specialty: 'Fine silver wire filigree',
+      accentColor: Color(0xFF5D6A75),
+      icon: Icons.grain_outlined,
+    ),
+    RegionalCollection(
+      id: 'gujarat',
+      region: 'Gujarat',
+      tagline: 'Kutch & Jadau Bridal',
+      specialty: 'Statement silver & Polki work',
+      accentColor: Color(0xFF287C82),
+      icon: Icons.wb_sunny_outlined,
+    ),
+  ];
+
   static const List<QuizQuestion> quizQuestions = [
     QuizQuestion(
       id: 'q1',
@@ -81,11 +206,46 @@ class LearningService {
 
   List<JewelleryCraft> getAllCrafts() => crafts;
 
+  List<JewelleryPiece> getFeaturedPieces() => featuredPieces;
+
+  List<RegionalCollection> getRegionalCollections() => regionalCollections;
+
   JewelleryCraft? findCraftById(String id) {
     for (final craft in crafts) {
       if (craft.id == id) return craft;
     }
     return null;
+  }
+
+  JewelleryPiece? findPieceById(String id) {
+    for (final piece in featuredPieces) {
+      if (piece.id == id) return piece;
+    }
+    return null;
+  }
+
+  List<JewelleryPiece> getPiecesByRegion(String region) {
+    final target = region.toLowerCase();
+    return featuredPieces
+        .where((piece) => piece.region.toLowerCase() == target)
+        .toList();
+  }
+
+  List<JewelleryPiece> searchPieces(String query, {String? category}) {
+    final normalized = query.trim().toLowerCase();
+    return featuredPieces.where((piece) {
+      final matchesCategory = category == null ||
+          category == 'All' ||
+          piece.category.toLowerCase() == category.toLowerCase();
+      if (!matchesCategory) return false;
+      if (normalized.isEmpty) return true;
+      return piece.name.toLowerCase().contains(normalized) ||
+          piece.region.toLowerCase().contains(normalized) ||
+          piece.category.toLowerCase().contains(normalized) ||
+          piece.metalLabel.toLowerCase().contains(normalized) ||
+          piece.gemstoneLabel.toLowerCase().contains(normalized) ||
+          piece.description.toLowerCase().contains(normalized);
+    }).toList();
   }
 
   List<QuizQuestion> getQuizQuestions() => quizQuestions;
