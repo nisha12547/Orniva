@@ -69,6 +69,7 @@ class LearningService {
           'A regal layered necklace crafted with hand-shaped gold frames filled with natural lac and reversible floral Meenakari work on the back.',
       accentColor: Color(0xFF7A1E2C),
       icon: Icons.diamond_outlined,
+      imagePath: 'assets/images/jaipur_kundan_haar.jpg',
     ),
     JewelleryPiece(
       id: 'thanjavur_lakshmi_set',
@@ -83,6 +84,7 @@ class LearningService {
           'Sculpted heritage pendant and coin-chain necklace finished in rich geru antique tone with cabochon Kemp stones.',
       accentColor: Color(0xFFB08427),
       icon: Icons.temple_hindu_outlined,
+      imagePath: 'assets/images/thanjavur_lakshmi_set.jpg',
     ),
     JewelleryPiece(
       id: 'royal_meenakari_jhumka',
@@ -97,6 +99,7 @@ class LearningService {
           'Bell-shaped earrings painted with kiln-fired crimson and peacock-green enamel, bordered with delicate Basra pearl drops.',
       accentColor: Color(0xFF1E7B4F),
       icon: Icons.flare_outlined,
+      imagePath: 'assets/images/royal_meenakari_jhumka.jpg',
     ),
     JewelleryPiece(
       id: 'cuttack_tarakasi_choker',
@@ -111,6 +114,7 @@ class LearningService {
           'Airy handcrafted silver lacework formed from twisted micro-wires soldered into symmetrical lotus and paisley arches.',
       accentColor: Color(0xFF5D6A75),
       icon: Icons.grain_outlined,
+      imagePath: 'assets/images/cuttack_tarakasi_choker.jpg',
     ),
     JewelleryPiece(
       id: 'kutch_tribal_hansli',
@@ -125,6 +129,7 @@ class LearningService {
           'Bold sculpted collar torque inspired by desert folk motifs, inlaid with vibrant turquoise cabochons and hammered beading.',
       accentColor: Color(0xFF287C82),
       icon: Icons.radio_button_checked_outlined,
+      imagePath: 'assets/images/kutch_tribal_hansli.jpg',
     ),
     JewelleryPiece(
       id: 'bikaneri_polki_tikka',
@@ -139,6 +144,7 @@ class LearningService {
           'Radiant forehead ornament uniting raw uncut diamonds with fine pearl-stringed chains and a crescent drop.',
       accentColor: Color(0xFF8C4E2B),
       icon: Icons.auto_awesome_outlined,
+      imagePath: 'assets/images/bikaneri_polki_tikka.jpg',
     ),
   ];
 

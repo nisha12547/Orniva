@@ -31,3 +31,11 @@ git_commit_-m_[RSHIFT]'[LSHIFT]Impe[BACKSPACE]lemented_splash_screen[RSHIFT]'
 git_push
 [LSHIFT]prom[BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][LSHIFT]Prompt_8_-_[LSHIFT]G[BACKSPACE][LSHIFT]Home_[LSHIFT]Screen[RSHIFT]
 [LSHIFT]Build_a_complete_home_e[BACKSPACE]svcreen_[BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE]creen_with_welcome_message,_sera[BACKSPACE][BACKSPACE]arch_bar,_features[BACKSPACE]d_jewellery,_popular_categoties[BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE]ries,_regt[BACKSPACE]ional_categories[BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE]ollections,_recently_viewed_and_a_[LSHIFT]Design_[LSHIFT]Studio_shortcur[BACKSPACE]t._[LSHIFT]make_all_secc[BACKSPACE]tiona[BACKSPACE]s_interca[BACKSPACE][BACKSPACE]active.git_add_.
+git_commit_-m_[RSHIFT]'[LSHIFT]Implemented_onboarding[RSHIFT]'
+git_push
+[LSHIFT]Pri[BACKSPACE]ompt_9_-_[LSHIFT]X[BACKSPACE][LSHIFT]Exl[BACKSPACE]plore_screen[RSHIFT]
+[LSHIFT]Create_an_explore_sxreen_[BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE]creen_displaying_traditional_[LSHIFT]Indian_[LSHIFT]jewellery_with_genuine_photographs,_names,_descriptions_and_regional_information._[LSHIFT]Include_working_category_filters_and_jewellery_detail_navga[BACKSPACE][BACKSPACE]igat[BACKSPACE]tion.git_add_.
+git_commit_-m_[RSHIFT]'[LSHIFT]Implemented_home_screen[RSHIFT]'
+git_push
+[LSHIFT]Prompt__10_-_[LSHIFT]Cte[BACKSPACE][BACKSPACE]ategories[RSHIFT]
+[LSHIFT]Creat[BACKSPACE]te_a_

@@ -4,6 +4,7 @@ import '../constants/app_colors.dart';
 import '../constants/app_spacing.dart';
 import '../models/jewellery_piece.dart';
 import '../providers/orniva_provider.dart';
+import 'jewellery_photo.dart';
 
 /// Opens a polished modal bottom sheet for inspecting a jewellery piece.
 Future<void> showJewelleryDetailSheet({
@@ -76,23 +77,13 @@ class _JewelleryDetailContent extends StatelessWidget {
                   end: Alignment.bottomRight,
                 ),
               ),
-              child: Stack(
-                children: [
-                  Center(
-                    child: Container(
-                      width: 74,
-                      height: 74,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: Colors.white.withValues(alpha: 0.16),
-                        border: Border.all(
-                          color: AppColors.goldLight.withValues(alpha: 0.7),
-                          width: 1.8,
-                        ),
-                      ),
-                      child: Icon(piece.icon, color: AppColors.goldSoft, size: 36),
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(AppSpacing.radiusXl),
+                      child: JewelleryPhoto(piece: piece, fallbackIconSize: 36),
                     ),
-                  ),
                   Positioned(
                     top: AppSpacing.md,
                     right: AppSpacing.md,

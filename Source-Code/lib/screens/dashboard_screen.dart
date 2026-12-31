@@ -7,6 +7,7 @@ import '../constants/jewellery_options.dart';
 import '../models/jewellery_piece.dart';
 import '../providers/orniva_provider.dart';
 import '../widgets/jewellery_detail_sheet.dart';
+import '../widgets/jewellery_photo.dart';
 import '../widgets/orniva_info_card.dart';
 import '../widgets/orniva_logo.dart';
 import '../widgets/orniva_page_container.dart';
@@ -628,21 +629,9 @@ class _FeaturedPieceCard extends StatelessWidget {
                 ),
               ),
               child: Stack(
+                fit: StackFit.expand,
                 children: [
-                  Center(
-                    child: Container(
-                      width: 52,
-                      height: 52,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: Colors.white.withValues(alpha: 0.16),
-                        border: Border.all(
-                          color: AppColors.goldLight.withValues(alpha: 0.65),
-                        ),
-                      ),
-                      child: Icon(piece.icon, color: AppColors.goldSoft, size: 26),
-                    ),
-                  ),
+                  JewelleryPhoto(piece: piece, fallbackIconSize: 26),
                   Positioned(
                     top: 6,
                     right: 6,

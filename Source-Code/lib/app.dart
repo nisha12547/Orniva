@@ -86,8 +86,9 @@ class _OrnivaAppState extends State<OrnivaApp> {
           onExploreLearn: () => _navigateTo(AppRoutes.exploreIndex),
           onOpenDesign: () => _navigateTo(AppRoutes.designIndex),
         ),
-      AppRoutes.exploreIndex => const LearnScreen(
-          key: ValueKey(AppRoutes.exploreIndex),
+      AppRoutes.exploreIndex => LearnScreen(
+          key: const ValueKey(AppRoutes.exploreIndex),
+          onOpenDesign: () => _navigateTo(AppRoutes.designIndex),
         ),
       AppRoutes.designIndex => const DesignScreen(
           key: ValueKey(AppRoutes.designIndex),

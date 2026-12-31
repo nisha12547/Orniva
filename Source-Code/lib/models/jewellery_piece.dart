@@ -13,6 +13,7 @@ class JewelleryPiece {
     required this.description,
     required this.accentColor,
     required this.icon,
+    required this.imagePath,
   });
 
   final String id;
@@ -26,6 +27,7 @@ class JewelleryPiece {
   final String description;
   final Color accentColor;
   final IconData icon;
+  final String imagePath;
 }
 
 class RegionalCollection {
