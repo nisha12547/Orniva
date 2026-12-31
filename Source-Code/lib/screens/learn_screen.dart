@@ -9,10 +9,10 @@ class LearnScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Learn Heritage')),
+      appBar: AppBar(title: const Text('Explore Heritage')),
       body: const OrnivaPageContainer(
         child: OrnivaEmptyState(
-          icon: Icons.menu_book_outlined,
+          icon: Icons.explore_outlined,
           title: 'Traditional jewellery learning modules',
           message: 'Explore Kundan, Temple, Meenakari, and Tarakasi heritage crafts.',
         ),

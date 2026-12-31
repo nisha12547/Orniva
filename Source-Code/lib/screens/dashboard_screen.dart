@@ -29,7 +29,7 @@ class DashboardScreen extends StatelessWidget {
 
     return SafeArea(
       child: SingleChildScrollView(
-        padding: const EdgeInsets.symmetric(vertical: AppSpacing.xl),
+        padding: const EdgeInsets.fromLTRB(0, AppSpacing.xl, 0, AppSpacing.xxxl),
         child: OrnivaPageContainer(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
