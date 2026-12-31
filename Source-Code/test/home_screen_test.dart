@@ -12,33 +12,17 @@ void main() {
     });
   });
 
-  testWidgets('Home screen renders all 7 interactive sections', (tester) async {
+  testWidgets('Home screen renders all interactive sections without search bar', (tester) async {
     await tester.pumpWidget(const OrnivaApp(showSplash: false));
     await tester.pumpAndSettle();
 
     expect(find.textContaining('Artisan'), findsOneWidget);
-    expect(find.byType(TextField), findsOneWidget);
+    expect(find.byType(TextField), findsNothing);
     expect(find.text('DESIGN STUDIO SHORTCUT'), findsOneWidget);
     expect(find.text('Popular Categories'), findsOneWidget);
     expect(find.text('Featured Jewellery'), findsOneWidget);
     expect(find.text('Regional Collections'), findsOneWidget);
     expect(find.text('Recently Viewed'), findsOneWidget);
-  });
-
-  testWidgets('Search filters featured jewellery and resets cleanly', (tester) async {
-    await tester.pumpWidget(const OrnivaApp(showSplash: false));
-    await tester.pumpAndSettle();
-
-    await tester.enterText(find.byType(TextField), 'Tarakasi');
-    await tester.pumpAndSettle();
-
-    expect(find.text('Search Results (1)'), findsOneWidget);
-    expect(find.text('Cuttack Tarakasi Choker'), findsOneWidget);
-
-    await tester.tap(find.byTooltip('Clear search'));
-    await tester.pumpAndSettle();
-
-    expect(find.text('Featured Jewellery'), findsOneWidget);
   });
 
   testWidgets('Category chip filters featured pieces', (tester) async {

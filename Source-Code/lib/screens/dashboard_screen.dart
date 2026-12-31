@@ -34,17 +34,9 @@ class DashboardScreen extends StatefulWidget {
 }
 
 class _DashboardScreenState extends State<DashboardScreen> {
-  final TextEditingController _searchController = TextEditingController();
-  String _searchQuery = '';
   String _selectedCategory = 'All';
 
   static final List<String> _categories = ['All', ...JewelleryOptions.craftStyles];
-
-  @override
-  void dispose() {
-    _searchController.dispose();
-    super.dispose();
-  }
 
   void _openPiece(OrnivaProvider provider, JewelleryPiece piece) {
     provider.markPieceViewed(piece.id);
@@ -94,7 +86,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
     final isWide = AppSpacing.isWide(context);
 
     final filteredPieces = provider.searchPieces(
-      _searchQuery,
+      '',
       category: _selectedCategory,
     );
     final recentlyViewed = provider.recentlyViewedPieces;
@@ -171,31 +163,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   ),
                 ],
               ),
-              const SizedBox(height: AppSpacing.lg),
-
-              // 2. Interactive search bar
-              TextField(
-                controller: _searchController,
-                onChanged: (value) => setState(() => _searchQuery = value),
-                textInputAction: TextInputAction.search,
-                decoration: InputDecoration(
-                  hintText: 'Search by name, category, region or material...',
-                  prefixIcon: Icon(Icons.search_rounded, color: colors.primary),
-                  suffixIcon: _searchQuery.isEmpty
-                      ? null
-                      : IconButton(
-                          tooltip: 'Clear search',
-                          icon: const Icon(Icons.close_rounded),
-                          onPressed: () {
-                            _searchController.clear();
-                            setState(() => _searchQuery = '');
-                          },
-                        ),
-                ),
-              ),
               const SizedBox(height: AppSpacing.xl),
 
-              // 3. Design Studio shortcut hero card
+              // 2. Design Studio shortcut hero card
               ClipRRect(
                 borderRadius: BorderRadius.circular(AppSpacing.radiusHero),
                 child: Stack(
@@ -338,11 +308,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
               ),
               const SizedBox(height: AppSpacing.xxl),
 
-              // 5. Featured jewellery (filtered live by search + category)
+              // 5. Featured jewellery (filtered live by category)
               OrnivaSectionHeader(
-                title: _searchQuery.trim().isNotEmpty
-                    ? 'Search Results (${filteredPieces.length})'
-                    : 'Featured Jewellery',
+                title: 'Featured Jewellery',
                 actionLabel: 'Explore all',
                 onAction: widget.onExploreLearn,
               ),
@@ -355,15 +323,13 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       const SizedBox(width: AppSpacing.md),
                       Expanded(
                         child: Text(
-                          'No pieces match "$_searchQuery" in $_selectedCategory.',
+                          'No pieces found in $_selectedCategory.',
                           style: textTheme.bodyMedium,
                         ),
                       ),
                       TextButton(
                         onPressed: () {
-                          _searchController.clear();
                           setState(() {
-                            _searchQuery = '';
                             _selectedCategory = 'All';
                           });
                         },
