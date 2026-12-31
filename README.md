@@ -1,6 +1,6 @@
 # ORNIVA – Traditional Jewellery Learning and Design Application
 
-> **Chest No:** `<Chest Number>`  
+> **Chest No:** 229  
 > **Platform:** Android (Flutter)  
 > **Latest Release:** `v1.0.0` — `apk/orniva-1.0.0.apk`  
 > **Status:** `Completed`
