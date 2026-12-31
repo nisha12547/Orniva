@@ -19,3 +19,7 @@ git_commit_-m_[RSHIFT]'[LSHIFT]Implemented_save_ana[BACKSPACE]d_manage_functiona
 git_puhs[BACKSPACE][BACKSPACE]sh
 [LSHIFT]Prompt_21_-_[LSHIFT]Saved_[LSHIFT]Jewellery_[LSHIFT]Collectu[BACKSPACE]ion[RSHIFT]
 [LSHIFT]Create_a_compa[BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][LSHIFT]Implement_a_personal_collection_for_traditina[BACKSPACE][BACKSPACE]onal_jewellry_i[BACKSPACE][BACKSPACE]._[LSHIFT]Users_must_be_al[BACKSPACE]ble_to_save,_remove_and_revisit_jewellery_items._[LSHIFT]Store_favourites_locally_and_preserve_them_after_restarting_the_e[BACKSPACE]application.git_add_.
+git_commit_-m_[RSHIFT]'[LSHIFT]Implemented_export_and_share_fund[BACKSPACE]ctionality[RSHIFT]'
+git_push
+[LSHIFT]Prompt_22_-_[LSHIFT]Jewellery_comparision[RSHIFT]
+[LSHIFT]Create_a_c[BACKSPACE]comparisoon[BACKSPACE][BACKSPACE][BACKSPACE]ion_feature_allowing_users_to_compare_traditional_jewellr[BACKSPACE]ery_items_based_in_rigi[BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE]on_origin_mat[BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE],_matei[BACKSPACE]rials,_design_[BACKSPACE],_history_[BACKSPACE]_and_cultural_significance._[LSHIFT]Display_the_comparision_in_an_organised_responsive_lau[BACKSPACE]yout.gt[BACKSPACE]it_add_.

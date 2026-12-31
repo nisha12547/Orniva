@@ -15,6 +15,7 @@ import '../widgets/orniva_logo.dart';
 import '../widgets/orniva_page_container.dart';
 import '../widgets/orniva_section_header.dart';
 import 'category_collection_screen.dart';
+import 'compare_screen.dart';
 import 'regional_collection_screen.dart';
 
 class DashboardScreen extends StatefulWidget {
@@ -127,6 +128,18 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       ],
                     ),
                   ),
+                  IconButton.filledTonal(
+                    tooltip: 'Compare jewellery',
+                    onPressed: () {
+                      Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => CompareScreen(onOpenDesign: widget.onOpenDesign),
+                        ),
+                      );
+                    },
+                    icon: const Icon(Icons.compare_arrows_rounded),
+                  ),
+                  const SizedBox(width: AppSpacing.xs),
                   IconButton.filledTonal(
                     tooltip: isDark ? 'Switch to light theme' : 'Switch to dark theme',
                     onPressed: () => provider.setThemeMode(

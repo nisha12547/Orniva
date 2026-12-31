@@ -12,6 +12,7 @@ import '../widgets/jewellery_photo.dart';
 import '../widgets/orniva_page_container.dart';
 import '../widgets/orniva_section_header.dart';
 import 'category_collection_screen.dart';
+import 'compare_screen.dart';
 import 'jewellery_detail_screen.dart';
 
 /// Explore screen with local search, multi-facet filters, sorting, clear-all,
@@ -105,6 +106,17 @@ class _LearnScreenState extends State<LearnScreen> {
       appBar: AppBar(
         title: const Text('Explore Heritage'),
         actions: [
+          IconButton(
+            tooltip: 'Compare jewellery',
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => CompareScreen(onOpenDesign: widget.onOpenDesign),
+                ),
+              );
+            },
+            icon: const Icon(Icons.compare_arrows_rounded),
+          ),
           Padding(
             padding: const EdgeInsets.only(right: AppSpacing.md),
             child: Center(

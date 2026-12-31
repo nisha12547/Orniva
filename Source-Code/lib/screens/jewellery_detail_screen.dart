@@ -9,6 +9,7 @@ import '../widgets/jewellery_photo.dart';
 import '../widgets/orniva_info_card.dart';
 import '../widgets/orniva_page_container.dart';
 import '../widgets/orniva_section_header.dart';
+import 'compare_screen.dart';
 
 /// Detailed jewellery information screen with large zoomable photograph,
 /// full heritage metadata, and persistent offline Save option.
@@ -118,6 +119,20 @@ class JewelleryDetailScreen extends StatelessWidget {
             pinned: true,
             title: Text(piece.category),
             actions: [
+              IconButton(
+                tooltip: 'Compare with another piece',
+                onPressed: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => CompareScreen(
+                        initialFirstPieceId: piece.id,
+                        onOpenDesign: onDesignSimilar,
+                      ),
+                    ),
+                  );
+                },
+                icon: const Icon(Icons.compare_arrows_rounded),
+              ),
               IconButton(
                 tooltip: isSaved ? 'Remove from saved' : 'Save piece',
                 onPressed: () => _toggleSave(context, provider),
