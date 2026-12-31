@@ -218,11 +218,25 @@ class _LearnScreenState extends State<LearnScreen> {
                           ),
                         )
                         .toList(),
-                    child: IgnorePointer(
-                      child: OutlinedButton.icon(
-                        onPressed: () {},
-                        icon: const Icon(Icons.sort_rounded, size: 18),
-                        label: Text('Sort: ${_filter.sort.label}'),
+                    child: Container(
+                      height: 48,
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: AppSpacing.lg,
+                      ),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
+                        border: Border.all(color: colors.outline, width: 1.2),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(Icons.sort_rounded, size: 18, color: colors.primary),
+                          const SizedBox(width: AppSpacing.sm),
+                          Text(
+                            'Sort: ${_filter.sort.label}',
+                            style: textTheme.labelLarge?.copyWith(color: colors.primary),
+                          ),
+                        ],
                       ),
                     ),
                   ),

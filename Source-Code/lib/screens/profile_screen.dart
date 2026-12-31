@@ -290,9 +290,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             children: [
                               Icon(Icons.location_on_outlined, size: 13, color: colors.secondary),
                               const SizedBox(width: 3),
-                              Text(
-                                prefs.preferredRegion,
-                                style: textTheme.labelSmall?.copyWith(color: colors.secondary),
+                              Flexible(
+                                child: Text(
+                                  prefs.preferredRegion,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: textTheme.labelSmall?.copyWith(color: colors.secondary),
+                                ),
                               ),
                             ],
                           ),
@@ -426,21 +430,22 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     SizedBox(
                       width: double.infinity,
                       child: SegmentedButton<ThemeMode>(
+                        showSelectedIcon: false,
                         segments: const [
                           ButtonSegment(
                             value: ThemeMode.light,
-                            icon: Icon(Icons.light_mode_outlined, size: 18),
-                            label: Text('Light'),
+                            icon: Icon(Icons.light_mode_outlined, size: 16),
+                            label: FittedBox(fit: BoxFit.scaleDown, child: Text('Light')),
                           ),
                           ButtonSegment(
                             value: ThemeMode.system,
-                            icon: Icon(Icons.brightness_auto_outlined, size: 18),
-                            label: Text('Auto'),
+                            icon: Icon(Icons.brightness_auto_outlined, size: 16),
+                            label: FittedBox(fit: BoxFit.scaleDown, child: Text('Auto')),
                           ),
                           ButtonSegment(
                             value: ThemeMode.dark,
-                            icon: Icon(Icons.dark_mode_outlined, size: 18),
-                            label: Text('Dark'),
+                            icon: Icon(Icons.dark_mode_outlined, size: 16),
+                            label: FittedBox(fit: BoxFit.scaleDown, child: Text('Dark')),
                           ),
                         ],
                         selected: {provider.themeMode},
