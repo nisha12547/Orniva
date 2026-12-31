@@ -6,6 +6,7 @@ import '../constants/jewellery_options.dart';
 import '../models/jewellery_design.dart';
 import '../providers/orniva_provider.dart';
 import '../utils/formatters.dart';
+import '../widgets/design_export_sheet.dart';
 import '../widgets/orniva_empty_state.dart';
 import '../widgets/orniva_info_card.dart';
 import '../widgets/orniva_page_container.dart';
@@ -243,6 +244,24 @@ class MyDesignsScreen extends StatelessWidget {
                                   ),
                                 ),
                                 const SizedBox(width: AppSpacing.sm),
+                                IconButton.outlined(
+                                  tooltip: 'Export & Share design',
+                                  onPressed: () => showDesignExportSheet(
+                                    context: context,
+                                    designName: design.name,
+                                    pieceType: design.pieceType,
+                                    craftStyle: design.craftStyle,
+                                    metal: metal,
+                                    gemstone: gem,
+                                    bead: bead,
+                                    pendant: design.pendant,
+                                    pattern: design.pattern,
+                                    decorations: design.decorations.toSet(),
+                                    motif: design.motif,
+                                  ),
+                                  icon: const Icon(Icons.share_outlined, size: 18),
+                                ),
+                                const SizedBox(width: AppSpacing.xs),
                                 IconButton.outlined(
                                   tooltip: 'Duplicate design',
                                   onPressed: () => _duplicate(context, provider, design),

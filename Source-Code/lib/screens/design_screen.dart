@@ -7,6 +7,7 @@ import '../constants/jewellery_options.dart';
 import '../models/jewellery_design.dart';
 import '../providers/orniva_provider.dart';
 import '../utils/validators.dart';
+import '../widgets/design_export_sheet.dart';
 import '../widgets/design_preview_canvas.dart';
 import '../widgets/jewellery_photo.dart';
 import '../widgets/orniva_info_card.dart';
@@ -136,6 +137,22 @@ class _DesignScreenState extends State<DesignScreen> {
     });
   }
 
+  void _openExportSheet() {
+    showDesignExportSheet(
+      context: context,
+      designName: _nameController.text,
+      pieceType: _pieceType,
+      craftStyle: _craftStyle,
+      metal: _currentMetal,
+      gemstone: _currentGemstone,
+      bead: _currentBead,
+      pendant: _pendant,
+      pattern: _pattern,
+      decorations: _decorations,
+      motif: _motif,
+    );
+  }
+
   Future<void> _saveDesign(OrnivaProvider provider) async {
     if (!(_formKey.currentState?.validate() ?? false)) return;
 
@@ -204,6 +221,11 @@ class _DesignScreenState extends State<DesignScreen> {
               },
               icon: const Icon(Icons.folder_special_outlined),
             ),
+          IconButton(
+            tooltip: 'Export & Share',
+            onPressed: _openExportSheet,
+            icon: const Icon(Icons.share_outlined),
+          ),
           TextButton.icon(
             onPressed: _resetStudio,
             icon: const Icon(Icons.refresh_rounded, size: 18),
@@ -531,16 +553,25 @@ class _DesignScreenState extends State<DesignScreen> {
                   ),
                 ),
                 const SizedBox(height: AppSpacing.lg),
-                SizedBox(
-                  width: double.infinity,
-                  child: FilledButton.icon(
-                    onPressed: () => _saveDesign(provider),
-                    icon: Icon(
-                      _isEditing ? Icons.save_outlined : Icons.bookmark_add_outlined,
-                      size: 18,
+                Row(
+                  children: [
+                    Expanded(
+                      child: FilledButton.icon(
+                        onPressed: () => _saveDesign(provider),
+                        icon: Icon(
+                          _isEditing ? Icons.save_outlined : Icons.bookmark_add_outlined,
+                          size: 18,
+                        ),
+                        label: Text(_isEditing ? 'Save changes' : 'Save design offline'),
+                      ),
                     ),
-                    label: Text(_isEditing ? 'Save changes' : 'Save design offline'),
-                  ),
+                    const SizedBox(width: AppSpacing.md),
+                    OutlinedButton.icon(
+                      onPressed: _openExportSheet,
+                      icon: const Icon(Icons.share_outlined, size: 18),
+                      label: const Text('Export'),
+                    ),
+                  ],
                 ),
                 const SizedBox(height: AppSpacing.xxl),
 

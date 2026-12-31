@@ -11,3 +11,7 @@ git_commit_-m_[RSHIFT]'[LSHIFT]Implemeneted_jewellery_customisation[RSHIFT]'
 git_push
 [LSHIFT]Prompt_19_-_[LSHIFT]Save_and_[LSHIFT]N[BACKSPACE][LSHIFT]Manage_designs[RSHIFT]
 [LSHIFT]U[BACKSPACE][LSHIFT]Implement_local_jewellery_design_storage_using_[LSHIFT]A[BACKSPACE][LSHIFT]SQLite._[LSHIFT]Allow_users_to_ma[BACKSPACE][BACKSPACE]name_and_d[BACKSPACE]save_designs._[LSHIFT]Create_a_[LSHIFT]My_[LSHIFT]Designs_acree[BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE]screen_where_users_can_view,_reopen_[BACKSPACE],_edit_[BACKSPACE],_dul[BACKSPACE]plice_and_delete_saved_designs._[LSHIFT]Preserve_all_customisation_details_after_restarting_the_apllication._[LSHIFT]No_backend.git_add_.
+git_commit__-m_[RSHIFT]'[LSHIFT]O[BACKSPACE][LSHIFT]Implemented_design_editor[RSHIFT]'
+git_push
+[LSHIFT]Prompt_20-_[BACKSPACE][BACKSPACE]_-_[LSHIFT]Export_and_[LSHIFT]Share_[LSHIFT]Designs[RSHIFT]
+[LSHIFT]Imp[BACKSPACE][BACKSPACE][BACKSPACE][LSHIFT]Allow_users_to_export_completed_jewellery_designs_as_image_d[BACKSPACE]files_and_share_them_through_[LSHIFT]Android_sharing_options._[LSHIFT]Include_preview,_export_confiran[BACKSPACE][BACKSPACE]mation_and_error_handling._[LSHIFT]Export_the_actual_customised_design_[BACKSPACE],_nit[BACKSPACE][BACKSPACE]ot_a_placeholder_image.git_add_.
