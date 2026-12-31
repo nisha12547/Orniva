@@ -11,3 +11,7 @@ git_pull_origin_main_--allow-unrelated-histories
 [UP][UP][DOWN][DOWN][DOWN][DOWN][UP]
 [LSHIFT]Prompt_3_-_[LSHIFT]Project_[LSHIFT]Architecture[RSHIFT]
 [LSHIFT]Organise_the_project_into_screens,_widgets,_models,_services,_database,_providers,_assets,_constatnt[BACKSPACE][BACKSPACE][BACKSPACE]nts_and_utilities._[LSHIFT]Use_clean,_reusb[BACKSPACE]able_[LSHIFT]Flutter_architecture._[LSHIFT]Avoid_duplicate_files_and_unnecessary_depem[BACKSPACE]ndencies,[BACKSPACE]._[LSHIFT]Do_not_create_backend_folders_or_es[BACKSPACE][BACKSPACE]server_files.git_add_.
+git_commit_-m_[RSHIFT]'[LSHIFT]Implemented_initialisation[RSHIFT]'
+git_push
+[LSHIFT]Prompt_4_-_[LSHIFT]Theme_and_[LSHIFT]UI[RSHIFT]
+[LSHIFT]Create_a_premium_jewellery-inspired_theme_using_elegant_gold,_cream,_maroon_and_neutral_colours._[LSHIFT]Configure_consistent_typography,_icons_[BACKSPACE],_buttons,_cars[BACKSPACE]ds,_s[BACKSPACE][BACKSPACE][BACKSPACE]_and_spacing._[LSHIFT]Support_light_and_dark_themes._[LSHIFT]Maintain__[BACKSPACE]a_consistent_respondi[BACKSPACE][BACKSPACE]sive_[LSHIFT]Y[BACKSPACE][LSHIFT]Ui_across_all_screens.git_add_.

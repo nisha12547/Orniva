@@ -1,10 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../constants/app_spacing.dart';
+
 class OrnivaInfoCard extends StatelessWidget {
   const OrnivaInfoCard({
     super.key,
     required this.child,
-    this.padding = const EdgeInsets.all(16),
+    this.padding = const EdgeInsets.all(AppSpacing.lg),
     this.onTap,
   });
 
@@ -14,15 +16,12 @@ class OrnivaInfoCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-    final card = Card(
-      color: colors.surfaceContainerLow,
+    return Card(
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onTap,
         child: Padding(padding: padding, child: child),
       ),
     );
-    return card;
   }
 }

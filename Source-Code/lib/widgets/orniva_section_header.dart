@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../constants/app_spacing.dart';
+
 class OrnivaSectionHeader extends StatelessWidget {
   const OrnivaSectionHeader({
     super.key,
@@ -14,8 +16,18 @@ class OrnivaSectionHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
     return Row(
       children: [
+        Container(
+          width: 4,
+          height: 18,
+          decoration: BoxDecoration(
+            color: colors.secondary,
+            borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
+          ),
+        ),
+        const SizedBox(width: AppSpacing.sm),
         Expanded(
           child: Text(
             title,

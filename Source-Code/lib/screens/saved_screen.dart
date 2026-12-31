@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../widgets/orniva_empty_state.dart';
+import '../widgets/orniva_page_container.dart';
 
 class SavedScreen extends StatelessWidget {
   const SavedScreen({super.key});
@@ -9,10 +10,12 @@ class SavedScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Saved Collection')),
-      body: const OrnivaEmptyState(
-        icon: Icons.bookmark_outline,
-        title: 'No saved designs or bookmarks yet',
-        message: 'Saved designs and bookmarked crafts are stored offline on this device.',
+      body: const OrnivaPageContainer(
+        child: OrnivaEmptyState(
+          icon: Icons.bookmark_outline,
+          title: 'No saved designs or bookmarks yet',
+          message: 'Saved designs and bookmarked crafts are stored offline on this device.',
+        ),
       ),
     );
   }
